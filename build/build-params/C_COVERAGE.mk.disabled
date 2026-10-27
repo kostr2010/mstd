@@ -1,0 +1,18 @@
+# Check that this makefile is not being run directly
+ifeq ($(words $(MAKEFILE_LIST)), 1)
+$(error This makefile should not be directly run)
+endif
+
+# Build project with coverage information saved
+# Possible values: [ON,OFF]
+COVERAGE_VALUES = ON OFF
+COVERAGE = OFF
+
+# Coverage compilation flags
+define CFLAGS_COVERAGE_ON
+--coverage \
+-lgcov
+endef
+
+define CFLAGS_COVERAGE_OFF
+endef

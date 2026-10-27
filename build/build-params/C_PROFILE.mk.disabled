@@ -1,0 +1,20 @@
+# Check that this makefile is not being run directly
+ifeq ($(words $(MAKEFILE_LIST)), 1)
+$(error This makefile should not be directly run)
+endif
+
+# Build project with profile information saved
+# Possible values: [ON,OFF]
+PROFILE_VALUES = ON OFF
+PROFILE = OFF
+
+# Profile
+define CFLAGS_PROFILE_ON
+-pg \
+-fprofile-arcs \
+-fcondition-coverage \
+-fpath-coverage
+endef
+
+define CFLAGS_PROFILE_OFF
+endef

@@ -1,0 +1,37 @@
+# Check that this makefile is not being run directly
+ifeq ($(words $(MAKEFILE_LIST)), 1)
+$(error This makefile should not be directly run)
+endif
+
+# desc: Enable or disable static analyzer for C code.
+# name: C_STATIC_ANALYZER
+# values: ON OFF
+# default: ON
+
+C_STATIC_ANALYZER_VALUES = ON OFF
+C_STATIC_ANALYZER = ON
+$(info C_STATIC_ANALYZER=$(C_STATIC_ANALYZER))
+
+define C_STATIC_ANALYZER_ON_CFLAGS_CLANG
+--analyze \
+-Xanalyzer \
+-analyzer-output=text
+endef
+
+define C_STATIC_ANALYZER_ON_CFLAGS_GCC
+-fanalyzer
+endef
+
+ifeq ($(C_STATIC_ANALYZER),ON)
+ifeq ($(CC),clang)
+CFLAGS += $(C_STATIC_ANALYZER_ON_CFLAGS_CLANG)
+else ifeq ($(CC),gcc)
+CFLAGS += $(C_STATIC_ANALYZER_ON_CFLAGS_GCC)
+else
+$(error Option C_STATIC_ANALYZER is not supported for the $(CC) compiler!)
+endif
+else ifeq ($(C_STATIC_ANALYZER),OFF)
+# Do nothing
+else
+$(error Bad C_STATIC_ANALYZER value ($(C_STATIC_ANALYZER))! Expected one of $(C_STATIC_ANALYZER_VALUES))
+endif
