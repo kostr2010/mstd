@@ -103,7 +103,6 @@ MSTD_ALGO_API void *mstd_algo_partition_param (
 
 #endif // MSTD_ALGO_H_INCLUDE_GUARD
 
-#define MSTD_ALGO_IMPL
 #ifdef MSTD_ALGO_IMPL
 
 #ifndef MSTD_ASSERT
