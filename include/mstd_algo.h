@@ -162,13 +162,6 @@ mstd_algo_qsort_lomuto_partition (void *begin, void *end, void *pivot,
     MSTD_ASSERT (pivot < end);
     MSTD_ASSERT ((size_t)((char *)end - (char *)begin) % elem_size == 0);
 
-    size_t count = (size_t)((char *)end - (char *)begin) / elem_size;
-
-    if (count < 2)
-        {
-            return begin;
-        }
-
     // Initialize pointer `boundary` at the start;
     // It represents the boundary of elements strictly smaller than the pivot;
     char *boundary = begin;
