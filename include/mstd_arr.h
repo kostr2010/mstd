@@ -12,9 +12,9 @@
 #endif // _Nonnull
 
 #ifdef MSTD_MAKE_STATIC
-#define MSTD_ARR_API static
+#define MSTD_API static
 #else
-#define MSTD_ARR_API extern
+#define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
 // Dynamic array implementation;
@@ -50,33 +50,33 @@ typedef struct mstd_arr_header mstd_arr_header;
  */
 #define mstd_arr_new(T, alloc)                                                \
     (T *)(mstd_arr_new_impl (_Alignof (T), sizeof (T), (alloc)))
-MSTD_ARR_API void *mstd_arr_new_impl (size_t elem_align, size_t elem_size,
-                                      mstd_alloc alloc);
+MSTD_API void *mstd_arr_new_impl (size_t elem_align, size_t elem_size,
+                                  mstd_alloc alloc);
 /**
  * @brief Free memory taken by `arr` and it's header;
  * Invalidates all pointers to the elements of `arr`;
  */
-MSTD_ARR_API void mstd_arr_delete (void *_Nonnull arr);
+MSTD_API void mstd_arr_delete (void *_Nonnull arr);
 /**
  * @brief Copy the contents and the header of the `arr`;
  * `alloc` is used to initialize new array;
  * `alloc` is used for all further allocations and deallocations in this array;
  * @returns NULL on fail; Pointer to the new array otherwise;
  */
-MSTD_ARR_API void *mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc);
+MSTD_API void *mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc);
 
 /**
  * @brief Get length of the `arr` in elements;
  */
-MSTD_ARR_API size_t mstd_arr_len (void *_Nonnull arr);
+MSTD_API size_t mstd_arr_len (void *_Nonnull arr);
 /**
  * @brief Get capacity of the `arr` in elements;
  */
-MSTD_ARR_API size_t mstd_arr_cap (void *_Nonnull arr);
+MSTD_API size_t mstd_arr_cap (void *_Nonnull arr);
 /**
  * @brief Get header of the `arr`;
  */
-MSTD_ARR_API mstd_arr_header *mstd_arr_get_header (void *_Nonnull arr);
+MSTD_API mstd_arr_header *mstd_arr_get_header (void *_Nonnull arr);
 
 /**
  * @brief Get element of the `arr` at index `idx`;
@@ -96,7 +96,7 @@ MSTD_ARR_API mstd_arr_header *mstd_arr_get_header (void *_Nonnull arr);
  * Does not change the length of the arr;
  * @returns Pointer to the possibly reallocated array otherwise;
  */
-MSTD_ARR_API void *mstd_arr_shrink_to_fit (void *_Nonnull arr);
+MSTD_API void *mstd_arr_shrink_to_fit (void *_Nonnull arr);
 /**
  * @brief Ensure `arr` can fit `count` more elements;
  * If current length + `count` > current capacity, reallocation occurs;
@@ -105,7 +105,7 @@ MSTD_ARR_API void *mstd_arr_shrink_to_fit (void *_Nonnull arr);
  * Does not change the length of the `arr`;
  * @returns Pointer to the possibly reallocated array otherwise;
  */
-MSTD_ARR_API void *mstd_arr_fit (void *_Nonnull arr, size_t count);
+MSTD_API void *mstd_arr_fit (void *_Nonnull arr, size_t count);
 /**
  * @brief Ensure `arr` can fit at least `count` more elements;
  * If current length + `count` > current capacity, reallocation occurs;
@@ -114,13 +114,13 @@ MSTD_ARR_API void *mstd_arr_fit (void *_Nonnull arr, size_t count);
  * Does not change the length of the arr;
  * @returns Pointer to the possibly reallocated array otherwise;
  */
-MSTD_ARR_API void *mstd_arr_fit_at_least (void *_Nonnull arr, size_t count);
+MSTD_API void *mstd_arr_fit_at_least (void *_Nonnull arr, size_t count);
 
 /**
  * @brief Shrink `arr` length by one;
  * Does not change the capacity of the `arr`; Thus, does not reallocate data;
  */
-MSTD_ARR_API void mstd_arr_pop (void *_Nonnull arr);
+MSTD_API void mstd_arr_pop (void *_Nonnull arr);
 /**
  * @brief Push the element to the end of the `arr` and increase length by one;
  * Does not change the capacity of the `arr`; Thus, does not reallocate data;
@@ -131,37 +131,43 @@ MSTD_ARR_API void mstd_arr_pop (void *_Nonnull arr);
     (++(mstd_arr_get_header (arr)->elem_count),                               \
      (arr)[mstd_arr_len (arr) - 1] = (val))
 
+#undef MSTD_API
+
 #endif // MSTD_ARR_H_INCLUDE_GUARD
 
 #ifdef MSTD_ARR_IMPL
 
-#ifndef MSTD_ASSERT
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-#endif // MSTD_ASSERT
 
 #include <string.h> // for memcpy;
 
-#define MSTD_ARR_INTERNAL static inline
+#ifdef MSTD_MAKE_STATIC
+#define MSTD_API static
+#else
+#define MSTD_API extern
+#endif // MSTD_MAKE_STATIC
 
-#define MSTD_ARR_ERROR_IF_TRUE(cond)                                          \
+#define MSTD_INTERNAL static inline
+
+#define MSTD_ERROR_IF_TRUE(cond)                                              \
     if ((cond))                                                               \
         {                                                                     \
             return __LINE__;                                                  \
         }
 
-MSTD_ARR_INTERNAL int
+MSTD_INTERNAL int
 mstd_arr_check_header (const mstd_arr_header *h)
 {
-    MSTD_ARR_ERROR_IF_TRUE (h == NULL)
-    MSTD_ARR_ERROR_IF_TRUE (h->elem_count > h->elem_cap)
-    MSTD_ARR_ERROR_IF_TRUE (h->alloc.alloc == NULL)
-    MSTD_ARR_ERROR_IF_TRUE (h->alloc.free == NULL)
-    MSTD_ARR_ERROR_IF_TRUE (h->alloc.realloc == NULL)
+    MSTD_ERROR_IF_TRUE (h == NULL)
+    MSTD_ERROR_IF_TRUE (h->elem_count > h->elem_cap)
+    MSTD_ERROR_IF_TRUE (h->alloc.alloc == NULL)
+    MSTD_ERROR_IF_TRUE (h->alloc.free == NULL)
+    MSTD_ERROR_IF_TRUE (h->alloc.realloc == NULL)
     return 0;
 }
 
-MSTD_ARR_INTERNAL void *
+MSTD_INTERNAL void *
 mstd_arr_do_reallocate (mstd_arr_header *h, size_t elem_cap_new)
 {
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
@@ -185,7 +191,7 @@ mstd_arr_do_reallocate (mstd_arr_header *h, size_t elem_cap_new)
     return (void *)((char *)arr_new + sizeof (mstd_arr_header));
 }
 
-MSTD_ARR_API void *
+MSTD_API void *
 mstd_arr_new_impl (size_t elem_align, size_t elem_size, mstd_alloc alloc)
 {
     MSTD_ASSERT (alloc.alloc);
@@ -212,7 +218,7 @@ mstd_arr_new_impl (size_t elem_align, size_t elem_size, mstd_alloc alloc)
     return (char *)(buffer) + sizeof (mstd_arr_header);
 }
 
-MSTD_ARR_API void
+MSTD_API void
 mstd_arr_delete (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -225,7 +231,7 @@ mstd_arr_delete (void *_Nonnull arr)
     h->alloc.free (h, h->alloc.resource, bytes_count);
 }
 
-MSTD_ARR_API void *
+MSTD_API void *
 mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc)
 {
     MSTD_ASSERT (arr);
@@ -246,7 +252,7 @@ mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc)
     return memcpy (new_arr, arr, h->elem_count * h->elem_size);
 }
 
-MSTD_ARR_API size_t
+MSTD_API size_t
 mstd_arr_len (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -257,7 +263,7 @@ mstd_arr_len (void *_Nonnull arr)
     return h->elem_count;
 }
 
-MSTD_ARR_API size_t
+MSTD_API size_t
 mstd_arr_cap (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -268,7 +274,7 @@ mstd_arr_cap (void *_Nonnull arr)
     return h->elem_cap;
 }
 
-MSTD_ARR_API mstd_arr_header *
+MSTD_API mstd_arr_header *
 mstd_arr_get_header (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -279,7 +285,7 @@ mstd_arr_get_header (void *_Nonnull arr)
     return h;
 }
 
-MSTD_ARR_API void *
+MSTD_API void *
 mstd_arr_shrink_to_fit (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -291,7 +297,7 @@ mstd_arr_shrink_to_fit (void *_Nonnull arr)
     return mstd_arr_do_reallocate (h, elem_count);
 }
 
-MSTD_ARR_API void *
+MSTD_API void *
 mstd_arr_fit (void *_Nonnull arr, size_t count)
 {
     MSTD_ASSERT (arr);
@@ -309,7 +315,7 @@ mstd_arr_fit (void *_Nonnull arr, size_t count)
     return mstd_arr_do_reallocate (h, elem_count_new);
 }
 
-MSTD_ARR_API void *
+MSTD_API void *
 mstd_arr_fit_at_least (void *_Nonnull arr, size_t count)
 {
     MSTD_ASSERT (arr);
@@ -334,7 +340,7 @@ mstd_arr_fit_at_least (void *_Nonnull arr, size_t count)
     return mstd_arr_do_reallocate (h, elem_cap_new);
 }
 
-MSTD_ARR_API void
+MSTD_API void
 mstd_arr_pop (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
@@ -345,6 +351,9 @@ mstd_arr_pop (void *_Nonnull arr)
     --(h->elem_count);
 }
 
-#undef MSTD_ARR_INTERNAL
+#undef MSTD_API
+#undef MSTD_ASSERT
+#undef MSTD_INTERNAL
+#undef MSTD_ERROR_IF_TRUE
 
 #endif // MSTD_ARR_IMPL

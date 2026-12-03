@@ -7,10 +7,10 @@ endif
 MAKEFLAGS += --warn-undefined-variables
 
 # Load build config and read all build values from it
-ifeq ($(BUILD_CONFIG),)
-BUILD_CONFIG = $(CURDIR)/build.config
-endif
+
+ifneq (,$(wildcard $(CURDIR)/build.config))
 include $(BUILD_CONFIG)
+endif
 
 # Keep intermediate files
 .SECONDARY:

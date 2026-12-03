@@ -12,9 +12,9 @@
 #endif // _Nonnull
 
 #ifdef MSTD_MAKE_STATIC
-#define MSTD_ILIST_API static
+#define MSTD_API static
 #else
-#define MSTD_ILIST_API extern
+#define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
 // Intrusive doubly-linked list implementation;
@@ -59,90 +59,86 @@ typedef struct mstd_ilist mstd_ilist;
  * `elem` is an element of the list;
  * @returns 1 is list is empty, 0 otherwise;
  */
-MSTD_ILIST_API int mstd_ilist_is_empty (const mstd_ilist *_Nonnull lst);
+MSTD_API int mstd_ilist_is_empty (const mstd_ilist *_Nonnull lst);
 
 /**
  * @brief Get the length of the ilist in elements;
  * `elem` is an element of the list;
  */
-MSTD_ILIST_API size_t mstd_ilist_len (const mstd_ilist *_Nonnull lst);
+MSTD_API size_t mstd_ilist_len (const mstd_ilist *_Nonnull lst);
 
 /**
  * @brief Get the `idx`-th element of the `ilist`;
  * `idx` must be strictly less than mstd_ilist_len(lst);
  */
-MSTD_ILIST_API mstd_ilist_node *mstd_ilist_at (const mstd_ilist *_Nonnull,
-                                               size_t idx);
+MSTD_API mstd_ilist_node *mstd_ilist_at (const mstd_ilist *_Nonnull,
+                                         size_t idx);
 /**
  * @brief Same as `mstd_ilist_at`, but const;
  */
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_at_const (const mstd_ilist *_Nonnull lst, size_t idx);
 /**
  * @brief Get the first element of the `ilist`;
  * mstd_ilist_len(lst) must be non-zero;
  */
-MSTD_ILIST_API mstd_ilist_node *
-mstd_ilist_front (const mstd_ilist *_Nonnull lst);
+MSTD_API mstd_ilist_node *mstd_ilist_front (const mstd_ilist *_Nonnull lst);
 /**
  * @brief Same as `mstd_ilist_front`, but const;
  */
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_front_const (const mstd_ilist *_Nonnull lst);
 /**
  * @brief Get the last element of the `ilist`;
  * mstd_ilist_len(lst) must be non-zero;
  */
-MSTD_ILIST_API mstd_ilist_node *
-mstd_ilist_back (const mstd_ilist *_Nonnull lst);
+MSTD_API mstd_ilist_node *mstd_ilist_back (const mstd_ilist *_Nonnull lst);
 /**
  * @brief Same as `mstd_ilist_back`, but const;
  */
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_back_const (const mstd_ilist *_Nonnull lst);
 /**
  * @brief Get the head element of the `ilist`;
  * Head is used to indicate both element-after-back and element-before-front;
  */
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_head (const mstd_ilist *_Nonnull lst);
 
 /**
  * @brief Insert `elem` before the `pivot` element;
  * @returns Pointer to the inserted element;
  */
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_insert_before (mstd_ilist_node *_Nonnull pivot,
                           mstd_ilist_node *_Nonnull elem);
 /**
  * @brief Insert `elem` after the `pivot` element;
  * @returns Pointer to the inserted element;
  */
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_insert_after (mstd_ilist_node *_Nonnull pivot,
                          mstd_ilist_node *_Nonnull elem);
 /**
  * @brief Remove `elem` from the list it belongs to;
  * @returns Pointer to the erased element;
  */
-MSTD_ILIST_API mstd_ilist_node *
-mstd_ilist_erase (mstd_ilist_node *_Nonnull elem);
+MSTD_API mstd_ilist_node *mstd_ilist_erase (mstd_ilist_node *_Nonnull elem);
 /**
  * @brief Remove last element of the list with the `head` head element;
  * Identical to the mstd_ilist_erase(mstd_ilist_back(head));
  */
-MSTD_ILIST_API mstd_ilist_node *mstd_ilist_pop_back (mstd_ilist *_Nonnull lst);
+MSTD_API mstd_ilist_node *mstd_ilist_pop_back (mstd_ilist *_Nonnull lst);
 /**
  * @brief Remove first element of the list with the `head` head element;
  * Identical to the mstd_ilist_erase(mstd_ilist_front(head));
  */
-MSTD_ILIST_API mstd_ilist_node *
-mstd_ilist_pop_front (mstd_ilist *_Nonnull lst);
+MSTD_API mstd_ilist_node *mstd_ilist_pop_front (mstd_ilist *_Nonnull lst);
 /**
  * @brief Insert `elem` at the end of the list with the `head` head element;
  * Identical to the mstd_ilist_insert_before(elem, head);
  */
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_push_back (mstd_ilist *_Nonnull lst,
                       mstd_ilist_node *_Nonnull elem);
 
@@ -150,41 +146,47 @@ mstd_ilist_push_back (mstd_ilist *_Nonnull lst,
  * @brief Insert `elem` at the start of the list with the `head` head element;
  * Identical to the mstd_ilist_insert_after(elem, head);
  */
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_push_front (mstd_ilist *_Nonnull lst,
                        mstd_ilist_node *_Nonnull elem);
+
+#undef MSTD_API
 
 #endif // MSTD_ILIST_H_INCLUDE_GUARD
 
 #ifdef MSTD_ILIST_IMPL
 
-#ifndef MSTD_ASSERT
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-#endif // MSTD_ASSERT
 
-#define MSTD_ILIST_INTERNAL static inline
+#ifdef MSTD_MAKE_STATIC
+#define MSTD_API static
+#else
+#define MSTD_API extern
+#endif // MSTD_MAKE_STATIC
 
-#define MSTD_ILIST_ERROR_IF_TRUE(cond)                                        \
+#define MSTD_INTERNAL static inline
+
+#define MSTD_ERROR_IF_TRUE(cond)                                              \
     if ((cond))                                                               \
         {                                                                     \
             return __LINE__;                                                  \
         }
 
-MSTD_ILIST_INTERNAL int
+MSTD_INTERNAL int
 mstd_ilist_node_check (const mstd_ilist_node *n)
 {
-    MSTD_ILIST_ERROR_IF_TRUE (n == NULL);
-    MSTD_ILIST_ERROR_IF_TRUE (n->prev == NULL);
-    MSTD_ILIST_ERROR_IF_TRUE (n->next == NULL);
-    MSTD_ILIST_ERROR_IF_TRUE (n->next == n && n->prev != n);
-    MSTD_ILIST_ERROR_IF_TRUE (n->next != n && n->prev == n);
-    MSTD_ILIST_ERROR_IF_TRUE (n->prev->next != n);
-    MSTD_ILIST_ERROR_IF_TRUE (n->next->prev != n);
+    MSTD_ERROR_IF_TRUE (n == NULL);
+    MSTD_ERROR_IF_TRUE (n->prev == NULL);
+    MSTD_ERROR_IF_TRUE (n->next == NULL);
+    MSTD_ERROR_IF_TRUE (n->next == n && n->prev != n);
+    MSTD_ERROR_IF_TRUE (n->next != n && n->prev == n);
+    MSTD_ERROR_IF_TRUE (n->prev->next != n);
+    MSTD_ERROR_IF_TRUE (n->next->prev != n);
     return 0;
 }
 
-MSTD_ILIST_API int
+MSTD_API int
 mstd_ilist_is_empty (const mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -192,7 +194,7 @@ mstd_ilist_is_empty (const mstd_ilist *_Nonnull lst)
     return lst->head.next == &lst->head;
 }
 
-MSTD_ILIST_API size_t
+MSTD_API size_t
 mstd_ilist_len (const mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -211,7 +213,7 @@ mstd_ilist_len (const mstd_ilist *_Nonnull lst)
     return cnt;
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_at (const mstd_ilist *_Nonnull lst, size_t idx)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -225,13 +227,13 @@ mstd_ilist_at (const mstd_ilist *_Nonnull lst, size_t idx)
     return cur;
 }
 
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_at_const (const mstd_ilist *_Nonnull lst, size_t idx)
 {
     return mstd_ilist_at (lst, idx);
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_front (const mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -240,13 +242,13 @@ mstd_ilist_front (const mstd_ilist *_Nonnull lst)
     return lst->head.next;
 }
 
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_front_const (const mstd_ilist *_Nonnull lst)
 {
     return mstd_ilist_front (lst);
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_back (const mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -255,20 +257,20 @@ mstd_ilist_back (const mstd_ilist *_Nonnull lst)
     return lst->head.prev;
 }
 
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_back_const (const mstd_ilist *_Nonnull lst)
 {
     return mstd_ilist_back (lst);
 }
 
-MSTD_ILIST_API const mstd_ilist_node *
+MSTD_API const mstd_ilist_node *
 mstd_ilist_head (const mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
     return &(lst->head);
 }
 
-MSTD_ILIST_INTERNAL mstd_ilist_node *
+MSTD_INTERNAL mstd_ilist_node *
 mstd_ilist_insert (mstd_ilist_node *_Nonnull prev,
                    mstd_ilist_node *_Nonnull next,
                    mstd_ilist_node *_Nonnull elem)
@@ -290,7 +292,7 @@ mstd_ilist_insert (mstd_ilist_node *_Nonnull prev,
     return elem;
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_insert_before (mstd_ilist_node *_Nonnull pivot,
                           mstd_ilist_node *_Nonnull elem)
 {
@@ -299,7 +301,7 @@ mstd_ilist_insert_before (mstd_ilist_node *_Nonnull pivot,
     return mstd_ilist_insert (pivot->prev, pivot, elem);
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_insert_after (mstd_ilist_node *_Nonnull pivot,
                          mstd_ilist_node *_Nonnull elem)
 {
@@ -308,7 +310,7 @@ mstd_ilist_insert_after (mstd_ilist_node *_Nonnull pivot,
     return mstd_ilist_insert (pivot, pivot->next, elem);
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_erase (mstd_ilist_node *_Nonnull elem)
 {
     MSTD_ASSERT (mstd_ilist_node_check (elem) == 0);
@@ -328,7 +330,7 @@ mstd_ilist_erase (mstd_ilist_node *_Nonnull elem)
     return elem;
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_pop_back (mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -337,7 +339,7 @@ mstd_ilist_pop_back (mstd_ilist *_Nonnull lst)
     return mstd_ilist_erase (mstd_ilist_back (lst));
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_pop_front (mstd_ilist *_Nonnull lst)
 {
     MSTD_ASSERT (mstd_ilist_node_check (&lst->head) == 0);
@@ -346,21 +348,22 @@ mstd_ilist_pop_front (mstd_ilist *_Nonnull lst)
     return mstd_ilist_erase (mstd_ilist_front (lst));
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_push_back (mstd_ilist *_Nonnull lst, mstd_ilist_node *_Nonnull elem)
 {
     return mstd_ilist_insert_before (&lst->head, elem);
 }
 
-MSTD_ILIST_API mstd_ilist_node *
+MSTD_API mstd_ilist_node *
 mstd_ilist_push_front (mstd_ilist *_Nonnull lst,
                        mstd_ilist_node *_Nonnull elem)
 {
     return mstd_ilist_insert_after (&lst->head, elem);
 }
 
-#undef MSTD_ILIST_ERROR_IF_TRUE
-
-#undef MSTD_ILIST_INTERNAL
+#undef MSTD_API
+#undef MSTD_ASSERT
+#undef MSTD_INTERNAL
+#undef MSTD_ERROR_IF_TRUE
 
 #endif // MSTD_ILIST_IMPL

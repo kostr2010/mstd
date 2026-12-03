@@ -7,6 +7,9 @@
 #include <assert.h>
 #define MSTD_TEST_ASSERT(a) assert ((a))
 #define MSTD_TEST_ASSERT_EQ(l, r) MSTD_TEST_ASSERT ((l) == (r))
+#define MSTD_TEST_ASSERT_NEQ(l, r) MSTD_TEST_ASSERT ((l) != (r))
+#define MSTD_TEST_ASSERT_NULL(e) MSTD_TEST_ASSERT_EQ (NULL, (e))
+#define MSTD_TEST_ASSERT_NONNULL(e) MSTD_TEST_ASSERT_NEQ (NULL, (e))
 #define MSTD_TEST_ASSERT_TRUE(e) MSTD_TEST_ASSERT ((e))
 #define MSTD_TEST_ASSERT_FALSE(e) MSTD_TEST_ASSERT (!(e))
 
@@ -19,9 +22,9 @@
 #endif // _Nonnull
 
 #ifdef MSTD_MAKE_STATIC
-#define MSTD_TEST_API static
+#define MSTD_API static
 #else
-#define MSTD_TEST_API extern
+#define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
 typedef void (*mstd_test_body) (void *_Nullable env);
@@ -83,8 +86,8 @@ typedef void (*mstd_test_callback) (mstd_test test, void *_Nullable env,
  * `params` is a logical OR of one or more `mstd_test_params` values;
  * @returns Non-zero in case of failure; Zero otherwise;
  */
-MSTD_TEST_API int mstd_test_run (mstd_test test, void *_Nullable env,
-                                 mstd_test_params params);
+MSTD_API int mstd_test_run (mstd_test test, void *_Nullable env,
+                            mstd_test_params params);
 
 /**
  * @brief Run `suite` with `env` as parameter;
@@ -92,45 +95,50 @@ MSTD_TEST_API int mstd_test_run (mstd_test test, void *_Nullable env,
  * `params` is a logical OR of 1 or more `mstd_test_params` values;
  * @returns Non-zero in case of failure; Zero otherwise;
  */
-MSTD_TEST_API int mstd_test_suite_run (mstd_test_suite suite,
-                                       void *_Nullable env,
-                                       mstd_test_params params,
-                                       mstd_test_callback _Nullable pretest,
-                                       mstd_test_callback _Nullable posttest);
+MSTD_API int mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
+                                  mstd_test_params params,
+                                  mstd_test_callback _Nullable pretest,
+                                  mstd_test_callback _Nullable posttest);
+
+#undef MSTD_API
 
 #endif // MSTD_TEST_H_INCLUDE_GUARD
 
 #ifdef MSTD_TEST_IMPL
 
-#ifndef MSTD_ASSERT
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-#endif // MSTD_ASSERT
 
-#define MSTD_TEST_INTERNAL static inline
+#ifdef MSTD_MAKE_STATIC
+#define MSTD_API static
+#else
+#define MSTD_API extern
+#endif // MSTD_MAKE_STATIC
 
-#define MSTD_TEST_ERROR_IF_TRUE(cond)                                         \
+#define MSTD_INTERNAL static inline
+
+#define MSTD_ERROR_IF_TRUE(cond)                                              \
     if ((cond))                                                               \
         {                                                                     \
             return __LINE__;                                                  \
         }
 
-MSTD_TEST_INTERNAL int
+MSTD_INTERNAL int
 mstd_test_verify (mstd_test test)
 {
-    MSTD_TEST_ERROR_IF_TRUE (test.name == NULL);
-    MSTD_TEST_ERROR_IF_TRUE (test.body == NULL);
+    MSTD_ERROR_IF_TRUE (test.name == NULL);
+    MSTD_ERROR_IF_TRUE (test.body == NULL);
     return 0;
 }
 
-MSTD_TEST_INTERNAL int
+MSTD_INTERNAL int
 mstd_test_suite_verify (mstd_test_suite suite)
 {
-    MSTD_TEST_ERROR_IF_TRUE (suite.name == NULL);
-    MSTD_TEST_ERROR_IF_TRUE (suite.tests == NULL);
+    MSTD_ERROR_IF_TRUE (suite.name == NULL);
+    MSTD_ERROR_IF_TRUE (suite.tests == NULL);
     for (size_t i = 0; i < suite.tests_count; ++i)
         {
-            MSTD_TEST_ERROR_IF_TRUE (mstd_test_verify (suite.tests[i]) != 0);
+            MSTD_ERROR_IF_TRUE (mstd_test_verify (suite.tests[i]) != 0);
             if (mstd_test_verify (suite.tests[i]) != 0)
                 {
                     return -1;
@@ -140,7 +148,7 @@ mstd_test_suite_verify (mstd_test_suite suite)
     return 0;
 }
 
-MSTD_TEST_API int
+MSTD_API int
 mstd_test_run (mstd_test test, void *_Nullable env, mstd_test_params params)
 {
     MSTD_ASSERT (mstd_test_verify (test) == 0);
@@ -153,7 +161,7 @@ mstd_test_run (mstd_test test, void *_Nullable env, mstd_test_params params)
     return 0;
 }
 
-MSTD_TEST_API int
+MSTD_API int
 mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
                      mstd_test_params params,
                      mstd_test_callback _Nullable pretest,
@@ -181,6 +189,9 @@ mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
     return 0;
 }
 
-#undef MSTD_TEST_INTERNAL
+#undef MSTD_API
+#undef MSTD_ASSERT
+#undef MSTD_INTERNAL
+#undef MSTD_ERROR_IF_TRUE
 
 #endif // MSTD_TEST_IMPL

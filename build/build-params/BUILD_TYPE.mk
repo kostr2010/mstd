@@ -12,7 +12,7 @@ BUILD_TYPE_VALUES = RELEASE DEBUG
 
 # Load default value
 ifeq ($(BUILD_TYPE),)
-BUILD_TYPE = RELEASE
+BUILD_TYPE = DEBUG
 endif
 
 $(info BUILD_TYPE=$(BUILD_TYPE))

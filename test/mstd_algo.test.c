@@ -344,7 +344,7 @@ MSTD_TEST (test_mstd_algo_partition_empty)
     }
 
     {
-        int in[] = {0};
+        int in[] = { 0 };
         const size_t count = sizeof (in) / sizeof (int);
 
         int param = 10;

@@ -12,9 +12,9 @@
 #endif // _Nonnull
 
 #ifdef MSTD_MAKE_STATIC
-#define MSTD_ALGO_API static
+#define MSTD_API static
 #else
-#define MSTD_ALGO_API extern
+#define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
 // NOTE: All array-based algorithms rely on 6.5.8 [Relational operators]
@@ -40,9 +40,9 @@
  * `cmp` expects two arguments of type `const T*`;
  * O(N logN) complexity;
  */
-MSTD_ALGO_API void mstd_algo_qsort (void *_Nonnull begin, void *_Nonnull end,
-                                    size_t elem_size,
-                                    int (*cmp) (const void *l, const void *r));
+MSTD_API void mstd_algo_qsort (void *_Nonnull begin, void *_Nonnull end,
+                               size_t elem_size,
+                               int (*cmp) (const void *l, const void *r));
 /**
  * @brief Given partitioned array `[begin, end)`, find lower bound of `val`;
  * `begin` is a pointer to the first element of the array;
@@ -59,10 +59,10 @@ MSTD_ALGO_API void mstd_algo_qsort (void *_Nonnull begin, void *_Nonnull end,
  * O(logN) complexity;
  * @returns Pointer to the first element not ordered before `val` or `end`;
  */
-MSTD_ALGO_API void *mstd_algo_lower_bound (
+MSTD_API void *mstd_algo_lower_bound (
     void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
     int (*cmp) (const void *l, const void *r), const void *_Nonnull val);
-MSTD_ALGO_API const void *mstd_algo_lower_bound_const (
+MSTD_API const void *mstd_algo_lower_bound_const (
     const void *_Nonnull begin, const void *_Nonnull end, size_t elem_size,
     int (*cmp) (const void *l, const void *r), const void *_Nonnull val);
 
@@ -79,42 +79,48 @@ MSTD_ALGO_API const void *mstd_algo_lower_bound_const (
  * O(N) complexity;
  * @returns Point `b` represented by a pointer;
  */
-MSTD_ALGO_API void *mstd_algo_partition (void *_Nonnull begin,
-                                         void *_Nonnull end, size_t elem_size,
-                                         int (*p) (const void *v));
+MSTD_API void *mstd_algo_partition (void *_Nonnull begin, void *_Nonnull end,
+                                    size_t elem_size,
+                                    int (*p) (const void *v));
 /**
  * @brief Same as `mstd_algo_partition`, but predicate is parametrized;
  * `param` is passed to predicate `p` as second argument;
  * `param` should point to an element of an array `[begin, end)`;
  */
-MSTD_ALGO_API void *mstd_algo_partition_param (
+MSTD_API void *mstd_algo_partition_param (
     void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
     int (*p) (const void *v, const void *param), const void *_Nullable param);
 
-// MSTD_ALGO_API void *mstd_algo_stable_partition (void *_Nonnull begin,
+// MSTD_API void *mstd_algo_stable_partition (void *_Nonnull begin,
 //                                                 void *_Nonnull end,
 //                                                 size_t elem_size,
 //                                                 int (*p) (const void *v));
 
-// MSTD_ALGO_API void *mstd_algo_stable_partition_param (
+// MSTD_API void *mstd_algo_stable_partition_param (
 //     void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
 //     int (*p) (const void *v, const void *param), const void *_Nullable
 //     param);
+
+#undef MSTD_API
 
 #endif // MSTD_ALGO_H_INCLUDE_GUARD
 
 #ifdef MSTD_ALGO_IMPL
 
-#ifndef MSTD_ASSERT
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-#endif // MSTD_ASSERT
 
 #include <string.h>
 
-#define MSTD_ALGO_INTERNAL static inline
+#ifdef MSTD_MAKE_STATIC
+#define MSTD_API static
+#else
+#define MSTD_API extern
+#endif // MSTD_MAKE_STATIC
 
-MSTD_ALGO_INTERNAL void
+#define MSTD_INTERNAL static inline
+
+MSTD_INTERNAL void
 mstd_algo_swap_bytewise (void *l, void *r, size_t data_size)
 {
     MSTD_ASSERT (l != NULL);
@@ -145,7 +151,7 @@ mstd_algo_swap_bytewise (void *l, void *r, size_t data_size)
         }
 }
 
-MSTD_ALGO_INTERNAL
+MSTD_INTERNAL
 void *
 mstd_algo_qsort_lomuto_partition (void *begin, void *end, void *pivot,
                                   size_t elem_size,
@@ -200,7 +206,7 @@ mstd_algo_qsort_lomuto_partition (void *begin, void *end, void *pivot,
     return boundary;
 }
 
-MSTD_ALGO_API void
+MSTD_API void
 mstd_algo_qsort (void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
                  int (*cmp) (const void *l, const void *r))
 {
@@ -227,7 +233,7 @@ mstd_algo_qsort (void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
     mstd_algo_qsort ((char *)partition + elem_size, end, elem_size, cmp);
 }
 
-MSTD_ALGO_INTERNAL
+MSTD_INTERNAL
 size_t
 mstd_algo_lower_bound_impl (const char *_Nonnull begin,
                             const char *_Nonnull end, size_t elem_size,
@@ -271,7 +277,7 @@ mstd_algo_lower_bound_impl (const char *_Nonnull begin,
     return (size_t)(res - begin) / elem_size;
 }
 
-MSTD_ALGO_API void *
+MSTD_API void *
 mstd_algo_lower_bound (void *_Nonnull begin, void *_Nonnull end,
                        size_t elem_size,
                        int (*cmp) (const void *l, const void *r),
@@ -282,7 +288,7 @@ mstd_algo_lower_bound (void *_Nonnull begin, void *_Nonnull end,
     return (char *)begin + res * elem_size;
 }
 
-MSTD_ALGO_API const void *
+MSTD_API const void *
 mstd_algo_lower_bound_const (const void *_Nonnull begin,
                              const void *_Nonnull end, size_t elem_size,
                              int (*cmp) (const void *l, const void *r),
@@ -293,7 +299,7 @@ mstd_algo_lower_bound_const (const void *_Nonnull begin,
     return (const char *)begin + res * elem_size;
 }
 
-MSTD_ALGO_API void *
+MSTD_API void *
 mstd_algo_partition (void *_Nonnull begin, void *_Nonnull end,
                      size_t elem_size, int (*p) (const void *v))
 {
@@ -322,7 +328,7 @@ mstd_algo_partition (void *_Nonnull begin, void *_Nonnull end,
     return boundary;
 }
 
-MSTD_ALGO_API void *
+MSTD_API void *
 mstd_algo_partition_param (void *_Nonnull begin, void *_Nonnull end,
                            size_t elem_size,
                            int (*p) (const void *v, const void *param),
@@ -353,6 +359,9 @@ mstd_algo_partition_param (void *_Nonnull begin, void *_Nonnull end,
     return boundary;
 }
 
-#undef MSTD_ALGO_INTERNAL
+#undef MSTD_API
+#undef MSTD_ASSERT
+#undef MSTD_INTERNAL
+#undef MSTD_ERROR_IF_TRUE
 
 #endif // MSTD_ALGO_IMPL

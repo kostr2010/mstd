@@ -1,0 +1,6 @@
+- [ ] mstd_algo_upper_bound to rewrite the iteration in the AOC d2
+- [ ] mstd_string_view + useful utils like find / delim / etc to rewrite int file parsing
+- [ ] review mstd_ilist implementation to not contain artificial HEAD
+- [ ] implement flags for the mstd_test
+- [ ] rewrite APIs to be const by default ? and opt-in with \_mut postfix
+- [ ] mstd_set

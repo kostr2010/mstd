@@ -3,20 +3,13 @@ ifeq ($(words $(MAKEFILE_LIST)), 1)
 $(error This makefile should not be directly run)
 endif
 
-# Verify that OUTDIR is set
-ifeq ($(OUTDIR),)
-$(error OUTDIR not set!)
-else
-$(info OUTDIR=$(OUTDIR))
-endif
+# Initialize default values
+CONFIG = $(wildcard $(CURDIR)/build/config/*.mk)
+include $(CONFIG)
 
 # Read toolchain for the build
-TOOLCHAINS = $(wildcard $(CURDIR)/build/toolchains/*.mk)
-include $(TOOLCHAINS)
-
-# Initialize default values
-DEFAULTS = $(wildcard $(CURDIR)/build/defaults/*.mk)
-include $(DEFAULTS)
+BUILD_TOOLS = $(wildcard $(CURDIR)/build/build-tools/*.mk)
+include $(BUILD_TOOLS)
 
 # Adjust based on build parameters
 BUILD_PARAMS = $(wildcard $(CURDIR)/build/build-params/*.mk)
