@@ -331,6 +331,80 @@ MSTD_TEST (test_mstd_algo_lower_bound)
         }
 }
 
+MSTD_TEST (test_mstd_algo_upper_bound_empty)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    int in[] = { 0 };
+
+    int needle = 10;
+    void *res = mstd_algo_upper_bound (in, in, sizeof (int), int_cmp, &needle);
+    const void *res_const
+        = mstd_algo_upper_bound_const (in, in, sizeof (int), int_cmp, &needle);
+
+    MSTD_TEST_ASSERT_EQ (res, res_const);
+    MSTD_TEST_ASSERT_EQ (res, in);
+    MSTD_TEST_ASSERT_EQ (res_const, in);
+}
+
+MSTD_TEST (test_mstd_algo_upper_bound_trivial)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    int in[] = { 1 };
+    const size_t count = sizeof (in) / sizeof (int);
+
+    int needle = in[0];
+    void *res
+        = mstd_algo_upper_bound (in, in + count, sizeof (int), int_cmp, in);
+    const void *res_const = mstd_algo_upper_bound_const (
+        in, in + count, sizeof (int), int_cmp, in);
+    MSTD_TEST_ASSERT_EQ (res, res_const);
+    MSTD_TEST_ASSERT_EQ (res, in + count);
+    MSTD_TEST_ASSERT_EQ (res_const, in + count);
+
+    needle = 2;
+    res = mstd_algo_upper_bound (in, in + count, sizeof (int), int_cmp,
+                                 &needle);
+    res_const = mstd_algo_upper_bound_const (in, in + count, sizeof (int),
+                                             int_cmp, &needle);
+    MSTD_TEST_ASSERT_EQ (res, res_const);
+    MSTD_TEST_ASSERT_EQ (res, in + count);
+    MSTD_TEST_ASSERT_EQ (res_const, in + count);
+
+    needle = 0;
+    res = mstd_algo_upper_bound (in, in + count, sizeof (int), int_cmp,
+                                 &needle);
+    res_const = mstd_algo_upper_bound_const (in, in + count, sizeof (int),
+                                             int_cmp, &needle);
+    MSTD_TEST_ASSERT_EQ (res, res_const);
+    MSTD_TEST_ASSERT_EQ (res, in);
+    MSTD_TEST_ASSERT_EQ (res_const, in);
+}
+
+MSTD_TEST (test_mstd_algo_upper_bound)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    int in[] = { 1, 3, 5, 7, 9, 11 };
+    const size_t count = sizeof (in) / sizeof (int);
+
+    for (size_t i = 0; i < count * 2; ++i)
+        {
+            int needle = (int)i;
+            int expected = (needle + 1) / 2;
+
+            void *res = mstd_algo_upper_bound (in, in + count, sizeof (int),
+                                               int_cmp, &needle);
+            const void *res_const = mstd_algo_upper_bound_const (
+                in, in + count, sizeof (int), int_cmp, &needle);
+
+            MSTD_TEST_ASSERT_EQ (res, res_const);
+            MSTD_TEST_ASSERT_EQ (res, in + expected);
+            MSTD_TEST_ASSERT_EQ (res_const, in + expected);
+        }
+}
+
 MSTD_TEST (test_mstd_algo_partition_empty)
 {
     MSTD_MACRO_UNUSED_VAR (env);
@@ -513,7 +587,9 @@ MSTD_TEST_SUITE (test_suite_mstd_algo, test_mstd_algo_qsort_empty,
                  test_mstd_algo_qsort_reversed, test_mstd_algo_qsort_repeated,
                  test_mstd_algo_lower_bound_empty,
                  test_mstd_algo_lower_bound_trivial,
-                 test_mstd_algo_lower_bound, test_mstd_algo_partition_empty,
+                 test_mstd_algo_lower_bound, test_mstd_algo_upper_bound_empty,
+                 test_mstd_algo_upper_bound_trivial,
+                 test_mstd_algo_upper_bound, test_mstd_algo_partition_empty,
                  test_mstd_algo_partition_trivial, test_mstd_algo_partition);
 
 static void

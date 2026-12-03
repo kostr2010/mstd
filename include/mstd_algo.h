@@ -67,6 +67,29 @@ MSTD_API const void *mstd_algo_lower_bound_const (
     int (*cmp) (const void *l, const void *r), const void *_Nonnull val);
 
 /**
+ * @brief Given partitioned array `[begin, end)`, find lower bound of `val`;
+ * `begin` is a pointer to the first element of the array;
+ * `end` is a pointer to the element-after-last of the same array;
+ * Array must be partitioned with respect to `bool(cmp(i, val))`;
+ * An array [begin, end) is partitioned with respect to a predicate `p` if:
+ * Exists a point `b` such that:
+ * For any `e` in `[begin, b)` expression `p(e)` is non-zero (true);
+ * For any `e` in `[b, end)` expression `p(e)` is zero (false);
+ * Array consists of elements of type `T`;
+ * `elem_size` is equal to `sizeof(T)`;
+ * `cmp` returns non-zero if `l` is ordered before `r`, zero otherwise;
+ * `cmp` expects two arguments of type `const T*`;
+ * O(logN) complexity;
+ * @returns Pointer to the first element ordered after `val` or `end`;
+ */
+MSTD_API void *mstd_algo_upper_bound (
+    void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
+    int (*cmp) (const void *l, const void *r), const void *_Nonnull val);
+MSTD_API const void *mstd_algo_upper_bound_const (
+    const void *_Nonnull begin, const void *_Nonnull end, size_t elem_size,
+    int (*cmp) (const void *l, const void *r), const void *_Nonnull val);
+
+/**
  * @brief Partition an array `[begin, end)` using predicate `p`;
  * `begin` is a pointer to the first element of the array;
  * `end` is a pointer to the element-after-last of the same array;
@@ -295,6 +318,72 @@ mstd_algo_lower_bound_const (const void *_Nonnull begin,
                              const void *_Nonnull val)
 {
     size_t res = mstd_algo_lower_bound_impl (begin, end, elem_size, cmp, val);
+
+    return (const char *)begin + res * elem_size;
+}
+
+MSTD_INTERNAL
+size_t
+mstd_algo_upper_bound_impl (const char *_Nonnull begin,
+                            const char *_Nonnull end, size_t elem_size,
+                            int (*cmp) (const void *l, const void *r),
+                            const void *_Nonnull val)
+{
+    MSTD_ASSERT (begin != NULL);
+    MSTD_ASSERT (end != NULL);
+    MSTD_ASSERT (elem_size != 0);
+    MSTD_ASSERT (cmp != NULL);
+    MSTD_ASSERT (val != NULL);
+    MSTD_ASSERT (begin <= end);
+    MSTD_ASSERT ((size_t)(end - begin) % elem_size == 0);
+
+    if (begin == end)
+        {
+            return 0;
+        }
+
+    const char *l = begin;
+    const char *r = end - elem_size;
+    const char *res = end;
+
+    while (l <= r)
+        {
+            const size_t idx = ((size_t)(r - l) / elem_size / 2);
+            const char *mid = l + idx * elem_size;
+            MSTD_ASSERT ((size_t)(mid - begin) % elem_size == 0);
+
+            if (cmp (val, mid))
+                {
+                    res = mid;
+                    r = mid - elem_size;
+                }
+            else
+                {
+                    l = mid + elem_size;
+                }
+        }
+
+    return (size_t)(res - begin) / elem_size;
+}
+
+MSTD_API void *
+mstd_algo_upper_bound (void *_Nonnull begin, void *_Nonnull end,
+                       size_t elem_size,
+                       int (*cmp) (const void *l, const void *r),
+                       const void *_Nonnull val)
+{
+    size_t res = mstd_algo_upper_bound_impl (begin, end, elem_size, cmp, val);
+
+    return (char *)begin + res * elem_size;
+}
+
+MSTD_API const void *
+mstd_algo_upper_bound_const (const void *_Nonnull begin,
+                             const void *_Nonnull end, size_t elem_size,
+                             int (*cmp) (const void *l, const void *r),
+                             const void *_Nonnull val)
+{
+    size_t res = mstd_algo_upper_bound_impl (begin, end, elem_size, cmp, val);
 
     return (const char *)begin + res * elem_size;
 }
