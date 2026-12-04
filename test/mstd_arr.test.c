@@ -33,7 +33,7 @@ MSTD_TEST (test_mstd_arr_basic)
 
         static const unsigned TARGET_LEN = 10;
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
-        unsigned *a_new = mstd_arr_fit_at_least (a, TARGET_LEN);
+        unsigned *a_new = mstd_arr_fit (a, TARGET_LEN);
         MSTD_TEST_ASSERT (a_new);
         a = a_new;
         for (unsigned i = 0; i < TARGET_LEN; ++i)
@@ -67,15 +67,39 @@ MSTD_TEST (test_mstd_arr_resizing)
     {
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
-        a = mstd_arr_shrink_to_fit (a);
+        a = mstd_arr_shrink (a);
+        MSTD_TEST_ASSERT (a);
+        MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
+        MSTD_TEST_ASSERT (mstd_arr_cap (a) > 0);
+        a = mstd_arr_fit (a, 7);
+        MSTD_TEST_ASSERT (a);
+        MSTD_TEST_ASSERT (mstd_arr_cap (a) > mstd_arr_len (a));
+        MSTD_TEST_ASSERT ((mstd_arr_cap (a) & (mstd_arr_cap (a) - 1)) == 0);
+        a = mstd_arr_fit_exact (a, 37);
+        MSTD_TEST_ASSERT (a);
+        MSTD_TEST_ASSERT (mstd_arr_cap (a) > mstd_arr_len (a));
+        MSTD_TEST_ASSERT ((mstd_arr_cap (a) & (mstd_arr_cap (a) - 1)) != 0);
+        size_t old_cap = mstd_arr_cap (a);
+        a = mstd_arr_shrink (a);
+        MSTD_TEST_ASSERT (a);
+        MSTD_TEST_ASSERT (mstd_arr_cap (a) > mstd_arr_len (a));
+        MSTD_TEST_ASSERT (mstd_arr_cap (a) < old_cap);
+        MSTD_TEST_ASSERT ((mstd_arr_cap (a) & (mstd_arr_cap (a) - 1)) == 0);
+    }
+
+    MSTD_MACRO_SCOPE (a = mstd_arr_new (int, alloc), mstd_arr_delete (a))
+    {
+        MSTD_TEST_ASSERT (a);
+        MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
+        a = mstd_arr_shrink_exact (a);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == 0);
-        a = mstd_arr_fit (a, 1);
+        a = mstd_arr_fit_exact (a, 1);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == 1);
-        a = mstd_arr_fit (a, 1);
+        a = mstd_arr_fit_exact (a, 1);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == 1);
@@ -83,17 +107,17 @@ MSTD_TEST (test_mstd_arr_resizing)
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 1);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == 1);
         MSTD_TEST_ASSERT (a[0] == 10);
-        a = mstd_arr_fit_at_least (a, 1);
+        a = mstd_arr_fit (a, 1);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 1);
         const size_t new_cap = mstd_arr_cap (a);
         MSTD_TEST_ASSERT (new_cap >= 2);
-        a = mstd_arr_fit_at_least (a, 1);
+        a = mstd_arr_fit (a, 1);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 1);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == new_cap);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) > mstd_arr_len (a));
-        a = mstd_arr_shrink_to_fit (a);
+        a = mstd_arr_shrink_exact (a);
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_cap (a) == mstd_arr_len (a));
         mstd_arr_pop (a);
@@ -108,30 +132,30 @@ MSTD_TEST (test_mstd_arr_copy)
     int *a = NULL;
     int *a_cpy = NULL;
 
-    static const size_t TARGET_COUNT = 13;
+    static const size_t TARGET_COUNT = 128;
     MSTD_MACRO_SCOPE (a = mstd_arr_new (int, alloc), mstd_arr_delete (a))
     {
         MSTD_TEST_ASSERT (a);
         MSTD_TEST_ASSERT (mstd_arr_len (a) == 0);
         for (size_t i = 0; i < TARGET_COUNT; ++i)
             {
-                a = mstd_arr_fit_at_least (a, 1);
+                a = mstd_arr_fit (a, 1);
                 MSTD_TEST_ASSERT (a);
                 mstd_arr_push (a, (int)(i * 2));
             }
         MSTD_TEST_ASSERT (mstd_arr_len (a) == TARGET_COUNT);
         a_cpy = mstd_arr_copy (a, alloc);
-    }
 
-    MSTD_MACRO_SCOPE_FIN_ONLY (mstd_arr_delete (a_cpy))
-    {
-        MSTD_TEST_ASSERT (a_cpy);
-        MSTD_TEST_ASSERT (mstd_arr_len (a_cpy) == TARGET_COUNT);
-        MSTD_TEST_ASSERT (mstd_arr_cap (a_cpy) >= TARGET_COUNT);
-        for (size_t i = 0; i < TARGET_COUNT; ++i)
-            {
-                MSTD_TEST_ASSERT (a_cpy[i] == (int)(i * 2));
-            }
+        MSTD_MACRO_SCOPE_FIN_ONLY (mstd_arr_delete (a_cpy))
+        {
+            MSTD_TEST_ASSERT (a_cpy);
+            MSTD_TEST_ASSERT (mstd_arr_len (a_cpy) == mstd_arr_len (a));
+            MSTD_TEST_ASSERT (mstd_arr_cap (a_cpy) == mstd_arr_cap (a));
+            for (size_t i = 0; i < TARGET_COUNT; ++i)
+                {
+                    MSTD_TEST_ASSERT (a_cpy[i] == a[i]);
+                }
+        }
     }
 }
 

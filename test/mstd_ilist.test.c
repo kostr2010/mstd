@@ -195,7 +195,7 @@ MSTD_TEST (test_mstd_ilist_array_based)
     MSTD_MACRO_SCOPE (arena = mstd_arr_new (int_node, alloc),
                       mstd_arr_delete (arena))
     {
-        arena = mstd_arr_fit_at_least (arena, elem_cap);
+        arena = mstd_arr_fit (arena, elem_cap);
 
         mstd_ilist_new (node_list);
         mstd_ilist_new (free_list);
@@ -206,7 +206,7 @@ MSTD_TEST (test_mstd_ilist_array_based)
             {
                 mstd_arr_push (arena, empty_int_node);
                 mstd_ilist_push_back (&free_list,
-                                      &mstd_arr_back (arena).ilist);
+                                      &mstd_arr_back (arena)->ilist);
             }
 
         MSTD_TEST_ASSERT_TRUE (mstd_ilist_is_empty (&node_list));
@@ -237,7 +237,7 @@ MSTD_TEST (test_mstd_ilist_iteration)
                       mstd_arr_delete (arena))
     {
         MSTD_TEST_ASSERT_NONNULL (arena);
-        arena = mstd_arr_fit_at_least (arena, count);
+        arena = mstd_arr_fit (arena, count);
         MSTD_TEST_ASSERT_NONNULL (arena);
 
         for (size_t i = 0; i < count; ++i)
