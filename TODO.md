@@ -3,3 +3,4 @@
 - [ ] implement flags for the mstd_test
 - [ ] rewrite APIs to be const by default ? and opt-in with \_mut postfix
 - [ ] mstd_set
+- [ ] mstd_arr_shrink -- shrink by growth factor
