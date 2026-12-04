@@ -49,10 +49,8 @@ typedef struct mstd_ilist mstd_ilist;
  * Variable is initialized as an empty list;
  */
 #define mstd_ilist_new(name)                                                  \
-    mstd_ilist name = (mstd_ilist)                                            \
-    {                                                                         \
-        .head = (mstd_ilist_node) { .prev = &name.head, .next = &name.head }  \
-    }
+    mstd_ilist name                                                           \
+        = { .head = { .prev = &(name.head), .next = &(name.head) } }
 
 /**
  * @brief Check whether list is empty;

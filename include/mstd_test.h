@@ -62,7 +62,7 @@ typedef void (*mstd_test_callback) (mstd_test test, void *_Nullable env,
  */
 #define MSTD_TEST(test_name)                                                  \
     static void test_name##__body (void *env);                                \
-    const mstd_test test_name = {                                             \
+    static const mstd_test test_name = {                                      \
         .name = #test_name,                                                   \
         .body = test_name##__body,                                            \
     };                                                                        \
@@ -74,7 +74,7 @@ typedef void (*mstd_test_callback) (mstd_test test, void *_Nullable env,
  */
 #define MSTD_TEST_SUITE(suite_name, ...)                                      \
     static const mstd_test suite_name##__tests[] = { __VA_ARGS__ };           \
-    const mstd_test_suite suite_name = {                                      \
+    static const mstd_test_suite suite_name = {                               \
         .name = #suite_name,                                                  \
         .tests = suite_name##__tests,                                         \
         .tests_count = sizeof (suite_name##__tests) / sizeof (mstd_test),     \

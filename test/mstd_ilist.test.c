@@ -230,12 +230,16 @@ MSTD_TEST (test_mstd_ilist_iteration)
 
     mstd_ilist_new (l);
 
-    const size_t count = 100;
+    const size_t count = 1024;
 
     int_node *arena = NULL;
     MSTD_MACRO_SCOPE (arena = mstd_arr_new (int_node, alloc),
                       mstd_arr_delete (arena))
     {
+        MSTD_TEST_ASSERT_NONNULL (arena);
+        arena = mstd_arr_fit_at_least (arena, count);
+        MSTD_TEST_ASSERT_NONNULL (arena);
+
         for (size_t i = 0; i < count; ++i)
             {
                 int_node val
@@ -243,7 +247,7 @@ MSTD_TEST (test_mstd_ilist_iteration)
                                   .ilist = { .next = NULL, .prev = NULL } };
                 mstd_arr_push (arena, val);
             }
-        for (size_t i = mstd_arr_len (arena); i > 0; --i)
+        for (size_t i = mstd_arr_len (arena) - 1; i > 0; --i)
             {
                 mstd_ilist_node *inode = &((arena + i)->ilist);
                 mstd_ilist_push_back (&l, inode);
@@ -254,7 +258,7 @@ MSTD_TEST (test_mstd_ilist_iteration)
         for (mstd_ilist_node *i = mstd_ilist_front (&l);
              i != mstd_ilist_head (&l); i = i->next)
             {
-                int_node *node = mstd_ilist_node_unpack (&l, int_node, ilist);
+                int_node *node = mstd_ilist_node_unpack (i, int_node, ilist);
                 MSTD_TEST_ASSERT_EQ ((size_t)node->value, count - idx);
                 ++idx;
             }
@@ -263,7 +267,7 @@ MSTD_TEST (test_mstd_ilist_iteration)
         for (mstd_ilist_node *i = mstd_ilist_back (&l);
              i != mstd_ilist_head (&l); i = i->prev)
             {
-                int_node *node = mstd_ilist_node_unpack (&l, int_node, ilist);
+                int_node *node = mstd_ilist_node_unpack (i, int_node, ilist);
                 MSTD_TEST_ASSERT_EQ ((size_t)node->value, idx);
                 ++idx;
             }
@@ -272,7 +276,8 @@ MSTD_TEST (test_mstd_ilist_iteration)
 }
 
 MSTD_TEST_SUITE (test_suite_mstd_ilist, test_mstd_ilist_simple,
-                 test_mstd_ilist_insert, test_mstd_ilist_array_based);
+                 test_mstd_ilist_insert, test_mstd_ilist_array_based,
+                 test_mstd_ilist_iteration);
 
 static void
 mstd_ilist_pretest (mstd_test test, void *_Nullable env,

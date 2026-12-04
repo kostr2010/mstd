@@ -4,3 +4,4 @@
 - [ ] rewrite APIs to be const by default ? and opt-in with \_mut postfix
 - [ ] mstd_set
 - [ ] mstd_arr_shrink -- shrink by growth factor
+- [ ] syncronise semantics of the front / back API -- return ptr or value ?
