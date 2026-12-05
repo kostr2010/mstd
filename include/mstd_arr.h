@@ -2,6 +2,7 @@
 #define MSTD_ARR_H_INCLUDE_GUARD
 
 #include "mstd_alloc.h"
+#include <stddef.h> // for max_align_t;
 
 #ifndef _Nullable
 #define _Nullable
@@ -23,7 +24,9 @@
 // Access: O(1);
 // Insert / Erase: O(N);
 
-struct mstd_arr_header
+// Force header alignment to be able to safely allocate it before payload,
+// since 6.7.2.1 guarantees that sizeof(T) % _Alignof(T) == 0;
+struct __attribute__ ((aligned (_Alignof (max_align_t)))) mstd_arr_header
 {
     size_t elem_align;
     size_t elem_size;
@@ -32,6 +35,7 @@ struct mstd_arr_header
     mstd_alloc alloc;
 };
 typedef struct mstd_arr_header mstd_arr_header;
+_Static_assert (sizeof (mstd_arr_header) % _Alignof (max_align_t) == 0, "");
 
 /**
  * @brief Same as T*;
@@ -43,6 +47,8 @@ typedef struct mstd_arr_header mstd_arr_header;
  * @brief Create empty array and initialize it's header;
  * `T` is the type of an array element;
  * `elem_align` is the alignment of `T` in bytes;
+ * `elem_align` must be <= _Alignof(max_align_t);
+ * `elem_align` must be a power of 2;
  * `elem_size` is the size of `T` in bytes;
  * `alloc` is used for all allocations and deallocations in the array;
  * `alloc` only allocates chunks of `sizeof(mstd_arr_header) + N * sizeof(T)`;
@@ -216,28 +222,34 @@ mstd_arr_do_reallocate (mstd_arr_header *h, size_t elem_cap_new)
 MSTD_API void *
 mstd_arr_new_impl (size_t elem_align, size_t elem_size, mstd_alloc alloc)
 {
+#define MSTD_ARR_INIT_ELEM_CAP 2
+
     MSTD_ASSERT (alloc.alloc);
     MSTD_ASSERT (alloc.free);
     MSTD_ASSERT (alloc.realloc);
-
-    static const size_t INIT_ELEM_CAP = 2;
+    // Due to the header prepending, larger alignments are not supported
+    MSTD_ASSERT (elem_align <= _Alignof (max_align_t));
+    MSTD_ASSERT ((elem_align & (elem_align - 1)) == 0);
 
     const size_t bytes_count
-        = sizeof (mstd_arr_header) + INIT_ELEM_CAP * elem_size;
-    mstd_arr_header *buffer
-        = alloc.alloc (alloc.resource, elem_align, bytes_count);
+        = sizeof (mstd_arr_header) + MSTD_ARR_INIT_ELEM_CAP * elem_size;
+    void *buffer
+        = alloc.alloc (alloc.resource, _Alignof (max_align_t), bytes_count);
     if (buffer == NULL)
         {
             return NULL;
         }
-    *buffer = (mstd_arr_header){ .alloc = alloc,
-                                 .elem_align = elem_align,
-                                 .elem_size = elem_size,
-                                 .elem_count = 0,
-                                 .elem_cap = INIT_ELEM_CAP };
+    *(mstd_arr_header *)buffer
+        = (mstd_arr_header){ .alloc = alloc,
+                             .elem_align = elem_align,
+                             .elem_size = elem_size,
+                             .elem_count = 0,
+                             .elem_cap = MSTD_ARR_INIT_ELEM_CAP };
     MSTD_ASSERT (mstd_arr_check_header (buffer) == 0);
 
     return (char *)(buffer) + sizeof (mstd_arr_header);
+
+#undef MSTD_ARR_INIT_ELEM_CAP
 }
 
 MSTD_API void
@@ -280,7 +292,7 @@ mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc)
 
     (void)memcpy (new_arr, arr, h->elem_count * h->elem_size);
 
-    return new_arr; 
+    return new_arr;
 }
 
 MSTD_API size_t
@@ -310,7 +322,7 @@ mstd_arr_get_header (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
 
-    mstd_arr_header *h = (mstd_arr_header *)(arr)-1;
+    mstd_arr_header *h = (void *)((char *)arr - sizeof (mstd_arr_header));
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
 
     return h;

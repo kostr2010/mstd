@@ -3,4 +3,5 @@
 - [ ] implement flags for the mstd_test
 - [ ] rewrite APIs to be const by default ? and opt-in with \_mut postfix
 - [ ] mstd_set
-- [ ] mstd_arr ALIGNMENT PROBLEM BETWEEN HEADER AND DATA . use vla-similar thing from the lecture
+- [ ] mstd_arr does not support overaligned types
+- [ ] mstd_arr add tests that alignment 1 is accepted
