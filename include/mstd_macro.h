@@ -19,6 +19,8 @@
     for (int MSTD_MACRO_VAR (i) = 0; MSTD_MACRO_VAR (i) != 1;                 \
          MSTD_MACRO_VAR (i) = (finalizer, 1))
 
+#define MSTD_MACRO_SCOPE_FINALIZE() continue
+
 #define MSTD_MACRO_UNUSED_VAR(v) (void)(v)
 
 #endif

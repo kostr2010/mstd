@@ -5,3 +5,6 @@
 - [ ] mstd_set
 - [ ] mstd_arr does not support overaligned types
 - [ ] mstd_arr add tests that alignment 1 is accepted
+- [ ] mstd_algo_find + mstd_algo_find_param
+- [ ] mstd\_\*\_cmp
+- [ ] bitflag lib
