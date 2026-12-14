@@ -11,12 +11,6 @@
 #define _Nonnull
 #endif // _Nonnull
 
-#ifdef MSTD_MAKE_STATIC
-#define MSTD_ALLOC_API static
-#else
-#define MSTD_ALLOC_API extern
-#endif // MSTD_MAKE_STATIC
-
 // https://web.archive.org/web/20150307090036/http://www.sgi.com/tech/stl/alloc.html
 
 typedef void *(*mstd_alloc_alloc) (void *_Nullable resource, size_t align,

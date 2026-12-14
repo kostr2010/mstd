@@ -108,7 +108,7 @@ MSTD_API void *mstd_algo_partition (void *_Nonnull begin, void *_Nonnull end,
 /**
  * @brief Same as `mstd_algo_partition`, but predicate is parametrized;
  * `param` is passed to predicate `p` as second argument;
- * `param` should point to an element of an array `[begin, end)`;
+ * `param` should NOT point to an element of an array `[begin, end)`;
  */
 MSTD_API void *mstd_algo_partition_param (
     void *_Nonnull begin, void *_Nonnull end, size_t elem_size,
@@ -429,6 +429,7 @@ mstd_algo_partition_param (void *_Nonnull begin, void *_Nonnull end,
     MSTD_ASSERT (elem_size != 0);
     MSTD_ASSERT (begin < end);
     MSTD_ASSERT ((size_t)((char *)end - (char *)begin) % elem_size == 0);
+    MSTD_ASSERT (param < begin || param >= end);
 
     char *boundary = begin;
 
