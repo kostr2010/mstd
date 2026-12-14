@@ -23,4 +23,6 @@
 
 #define MSTD_MACRO_UNUSED_VAR(v) (void)(v)
 
+#define MSTD_MACRO_ARR_LEN(arr) (sizeof ((arr)) / sizeof ((arr)[0]))
+
 #endif

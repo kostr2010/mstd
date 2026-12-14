@@ -17,6 +17,12 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
+// Non-owning non-modifying view implementation;
+// No internal allocations;
+// Memory: O(1)
+// Access: O(1);
+// Insert / Erase: -;
+
 struct mstd_view
 {
     const void *data;
@@ -29,9 +35,8 @@ typedef struct mstd_view mstd_view;
  * @brief Create new non-owning constant view on `data` buffer;
  * `data` is an array of `count` elements of type `T`;
  * `data` points to the memory chunk of at least `count * elem_size` bytes;
- * `data` is NULL if and only if `count` is 0;
  * `elem_size` is equal to `sizeof(T)`;
- * @returns Span with the parameters that were given;
+ * @returns View with the parameters that were given;
  */
 #define mstd_view_new(T, data, count)                                         \
     (mstd_view_new_impl (data, count, sizeof (T)))
@@ -127,7 +132,7 @@ MSTD_API mstd_view mstd_view_subview (mstd_view v, size_t pos, size_t len);
 MSTD_INTERNAL int
 mstd_view_check (mstd_view v)
 {
-    MSTD_ERROR_IF_TRUE (v.data == NULL && v.count != 0);
+    MSTD_ERROR_IF_TRUE (v.data == NULL);
     MSTD_ERROR_IF_TRUE (v.elem_size == 0);
     return 0;
 }
@@ -135,6 +140,8 @@ mstd_view_check (mstd_view v)
 MSTD_API mstd_view
 mstd_view_new_impl (const void *_Nonnull data, size_t count, size_t elem_size)
 {
+    MSTD_ASSERT (data != NULL);
+    MSTD_ASSERT (elem_size > 0);
     return (mstd_view){ .data = data, .count = count, .elem_size = elem_size };
 }
 

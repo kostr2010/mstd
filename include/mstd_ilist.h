@@ -139,7 +139,6 @@ MSTD_API mstd_ilist_node *mstd_ilist_pop_front (mstd_ilist *_Nonnull lst);
 MSTD_API mstd_ilist_node *
 mstd_ilist_push_back (mstd_ilist *_Nonnull lst,
                       mstd_ilist_node *_Nonnull elem);
-
 /**
  * @brief Insert `elem` at the start of the list with the `head` head element;
  * Identical to the mstd_ilist_insert_after(elem, head);

@@ -17,6 +17,12 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
+// Non-owning modifying view implementation;
+// No internal allocations;
+// Memory: O(1)
+// Access: O(1);
+// Insert / Erase: -;
+
 struct mstd_span
 {
     void *data;
@@ -29,7 +35,6 @@ typedef struct mstd_span mstd_span;
  * @brief Create new non-owning non-constant view on `data` buffer;
  * `data` is an array of `count` elements of type `T`;
  * `data` points to the memory chunk of at least `count * elem_size` bytes;
- * `data` is NULL if and only if `count` is 0;
  * `elem_size` is equal to `sizeof(T)`;
  * @returns Span with the parameters that were given;
  */
@@ -139,7 +144,7 @@ MSTD_API mstd_span mstd_span_subspan (mstd_span sp, size_t pos, size_t len);
 MSTD_INTERNAL int
 mstd_span_check (mstd_span sp)
 {
-    MSTD_ERROR_IF_TRUE (sp.data == NULL && sp.count != 0);
+    MSTD_ERROR_IF_TRUE (sp.data == NULL);
     MSTD_ERROR_IF_TRUE (sp.elem_size == 0);
     return 0;
 }
@@ -147,6 +152,8 @@ mstd_span_check (mstd_span sp)
 MSTD_API mstd_span
 mstd_span_new_impl (void *_Nonnull data, size_t count, size_t elem_size)
 {
+    MSTD_ASSERT (data != NULL);
+    MSTD_ASSERT (elem_size > 0);
     return (mstd_span){ .data = data, .count = count, .elem_size = elem_size };
 }
 
