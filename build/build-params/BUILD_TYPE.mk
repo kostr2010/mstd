@@ -6,13 +6,13 @@ endif
 # desc: Configure project build type.
 # name: BUILD_TYPE
 # values: RELEASE DEBUG
-# default: DEBUG
+# default: RELEASE
 
 BUILD_TYPE_VALUES = RELEASE DEBUG
 
 # Load default value
 ifeq ($(BUILD_TYPE),)
-BUILD_TYPE = DEBUG
+BUILD_TYPE = RELEASE
 endif
 
 $(info BUILD_TYPE=$(BUILD_TYPE))

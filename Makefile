@@ -7,8 +7,9 @@ endif
 MAKEFLAGS += --warn-undefined-variables
 
 # Load build config and read all build values from it
-
-ifneq (,$(wildcard $(CURDIR)/build.config))
+BUILD_CONFIG = $(CURDIR)/build.config
+ifneq (,$(wildcard $(BUILD_CONFIG)))
+$(info Found build.config)
 include $(BUILD_CONFIG)
 endif
 
