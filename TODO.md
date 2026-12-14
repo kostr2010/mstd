@@ -7,3 +7,4 @@
 - [ ] mstd_algo_find + mstd_algo_find_param
 - [ ] mstd\_\*\_cmp
 - [ ] bitflag lib
+- [ ] dijkstra / bfs / dfs algos

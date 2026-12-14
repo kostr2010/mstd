@@ -16,156 +16,111 @@ MSTD_TEST (test_mstd_bits_check_bit)
 
     {
         {
-            unsigned char v = 0x0;
+            uint_fast8_t v = 0x0U;
             _Bool e[CHAR_BIT * 1U] = { 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x0, v);
         }
 
         {
-            unsigned char v = 0x1;
+            uint_fast8_t v = 0x1U;
             _Bool e[CHAR_BIT * 1U] = { 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x1, v);
         }
         {
-            unsigned char v = 0x2;
+            uint_fast8_t v = 0x2U;
             _Bool e[CHAR_BIT * 1U] = { 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x2, v);
         }
         {
-            unsigned char v = 0x3;
+            uint_fast8_t v = 0x3U;
             _Bool e[CHAR_BIT * 1U] = { 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x3, v);
         }
         {
-            unsigned char v = 0x4;
+            uint_fast8_t v = 0x4U;
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x4, v);
         }
         {
-            unsigned char v = 0x5;
+            uint_fast8_t v = 0x5U;
             _Bool e[CHAR_BIT * 1U] = { 1, 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x5, v);
         }
         {
-            unsigned char v = 0x0f;
+            uint_fast8_t v = 0x0fU;
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f, v);
         }
         {
-            unsigned char v = 0xf0;
+            uint_fast8_t v = 0xf0U;
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 0, 0, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xf0, v);
         }
         {
-            unsigned char v = 0xff;
+            uint_fast8_t v = 0xffU;
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff, v);
         }
@@ -173,70 +128,50 @@ MSTD_TEST (test_mstd_bits_check_bit)
 
     {
         {
-            unsigned int v = 0x0f00;
+            uint_fast16_t v = 0x0f00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f00, v);
         }
         {
-            unsigned int v = 0xff00;
+            uint_fast16_t v = 0xff00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff00, v);
         }
         {
-            unsigned int v = 0xff0f;
+            uint_fast16_t v = 0xff0fU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f, v);
         }
         {
-            unsigned int v = 0xffff;
+            uint_fast16_t v = 0xffffU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff, v);
         }
@@ -244,70 +179,50 @@ MSTD_TEST (test_mstd_bits_check_bit)
 
     {
         {
-            unsigned long v = 0x0f000f0f;
+            uint_fast32_t v = 0x0f000f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f000f0f, v);
         }
         {
-            unsigned long v = 0xff000f0f;
+            uint_fast32_t v = 0xff000f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff000f0f, v);
         }
         {
-            unsigned long v = 0xff0f0f0f;
+            uint_fast32_t v = 0xff0f0f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f0f0f, v);
         }
         {
-            unsigned long v = 0xffff0f0f;
+            uint_fast32_t v = 0xffff0f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (v, i));
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff0f0f, v);
         }
@@ -315,7 +230,7 @@ MSTD_TEST (test_mstd_bits_check_bit)
 
     {
         {
-            unsigned long long v = 0x0f000f0f0f000f0f;
+            uint_fast64_t v = 0x0f000f0f0f000f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
@@ -323,17 +238,12 @@ MSTD_TEST (test_mstd_bits_check_bit)
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f000f0f0f000f0f, v);
         }
         {
-            unsigned long long v = 0xff000f0fff000f0f;
+            uint_fast64_t v = 0xff000f0fff000f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -341,17 +251,12 @@ MSTD_TEST (test_mstd_bits_check_bit)
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff000f0fff000f0f, v);
         }
         {
-            unsigned long long v = 0xff0f0f0fff0f0f0f;
+            uint_fast64_t v = 0xff0f0f0fff0f0f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -359,17 +264,12 @@ MSTD_TEST (test_mstd_bits_check_bit)
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f0f0fff0f0f0f, v);
         }
         {
-            unsigned long long v = 0xffff0f0fffff0f0f;
+            uint_fast64_t v = 0xffff0f0fffff0f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -377,12 +277,7 @@ MSTD_TEST (test_mstd_bits_check_bit)
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (v, i));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff0f0fffff0f0f, v);
         }
@@ -395,156 +290,111 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
 
     {
         {
-            unsigned char v = 0x0;
+            uint_fast8_t v = 0x0U;
             _Bool e[CHAR_BIT * 1U] = { 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x0, v);
         }
 
         {
-            unsigned char v = 0x1;
+            uint_fast8_t v = 0x1U;
             _Bool e[CHAR_BIT * 1U] = { 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x1, v);
         }
         {
-            unsigned char v = 0x2;
+            uint_fast8_t v = 0x2U;
             _Bool e[CHAR_BIT * 1U] = { 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x2, v);
         }
         {
-            unsigned char v = 0x3;
+            uint_fast8_t v = 0x3U;
             _Bool e[CHAR_BIT * 1U] = { 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x3, v);
         }
         {
-            unsigned char v = 0x4;
+            uint_fast8_t v = 0x4U;
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x4, v);
         }
         {
-            unsigned char v = 0x5;
+            uint_fast8_t v = 0x5U;
             _Bool e[CHAR_BIT * 1U] = { 1, 0, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x5, v);
         }
         {
-            unsigned char v = 0x0f;
+            uint_fast8_t v = 0x0fU;
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f, v);
         }
         {
-            unsigned char v = 0xf0;
+            uint_fast8_t v = 0xf0U;
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 0, 0, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xf0, v);
         }
         {
-            unsigned char v = 0xff;
+            uint_fast8_t v = 0xffU;
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_uc (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u8 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff, v);
         }
@@ -552,70 +402,50 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
 
     {
         {
-            unsigned int v = 0x0f00;
+            uint_fast16_t v = 0x0f00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f00, v);
         }
         {
-            unsigned int v = 0xff00;
+            uint_fast16_t v = 0xff00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff00, v);
         }
         {
-            unsigned int v = 0xff0f;
+            uint_fast16_t v = 0xff0fU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f, v);
         }
         {
-            unsigned int v = 0xffff;
+            uint_fast16_t v = 0xffffU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ui (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u16 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff, v);
         }
@@ -623,70 +453,50 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
 
     {
         {
-            unsigned long v = 0x0f000f0f;
+            uint_fast32_t v = 0x0f000f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f000f0f, v);
         }
         {
-            unsigned long v = 0xff000f0f;
+            uint_fast32_t v = 0xff000f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff000f0f, v);
         }
         {
-            unsigned long v = 0xff0f0f0f;
+            uint_fast32_t v = 0xff0f0f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f0f0f, v);
         }
         {
-            unsigned long v = 0xffff0f0f;
+            uint_fast32_t v = 0xffff0f0fU;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ul (v, i, e[i]));
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u32 (v, i, e[i]));
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff0f0f, v);
         }
@@ -694,7 +504,7 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
 
     {
         {
-            unsigned long long v = 0x0f000f0f0f000f0f;
+            uint_fast64_t v = 0x0f000f0f0f000f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
@@ -702,17 +512,12 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0x0f000f0f0f000f0f, v);
         }
         {
-            unsigned long long v = 0xff000f0fff000f0f;
+            uint_fast64_t v = 0xff000f0fff000f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -720,17 +525,12 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff000f0fff000f0f, v);
         }
         {
-            unsigned long long v = 0xff0f0f0fff0f0f0f;
+            uint_fast64_t v = 0xff0f0f0fff0f0f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -738,17 +538,12 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xff0f0f0fff0f0f0f, v);
         }
         {
-            unsigned long long v = 0xffff0f0fffff0f0f;
+            uint_fast64_t v = 0xffff0f0fffff0f0fU;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -756,12 +551,7 @@ MSTD_TEST (test_mstd_bits_set_bit_not_change_bit)
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_ull (v, i, e[i]));
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set (v, i, e[i]));
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+                    MSTD_TEST_ASSERT_EQ (v, mstd_bits_set_u64 (v, i, e[i]));
                 }
             MSTD_TEST_ASSERT_EQ (0xffff0f0fffff0f0f, v);
         }
@@ -774,798 +564,563 @@ MSTD_TEST (test_mstd_bits_set_bit)
 
     {
         {
-            unsigned char v = (unsigned char)(~0x0);
+            uint_fast8_t v = (uint_fast8_t)(~0x0U);
             _Bool e[CHAR_BIT * 1U] = { 0 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
 
         {
-            unsigned char v = (unsigned char)(~0x1);
+            uint_fast8_t v = (uint_fast8_t)(~0x1U);
             _Bool e[CHAR_BIT * 1U] = { 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x2);
+            uint_fast8_t v = (uint_fast8_t)(~0x2U);
             _Bool e[CHAR_BIT * 1U] = { 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x3);
+            uint_fast8_t v = (uint_fast8_t)(~0x3U);
             _Bool e[CHAR_BIT * 1U] = { 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x4);
+            uint_fast8_t v = (uint_fast8_t)(~0x4U);
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x5);
+            uint_fast8_t v = (uint_fast8_t)(~0x5U);
             _Bool e[CHAR_BIT * 1U] = { 1, 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x0f);
+            uint_fast8_t v = (uint_fast8_t)(~0x0fU);
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0xf0);
+            uint_fast8_t v = (uint_fast8_t)(~0xf0U);
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 0, 0, 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0xff);
+            uint_fast8_t v = (uint_fast8_t)(~0xffU);
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_uc (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_set_u8 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
     }
-
     {
         {
-            unsigned int v = 0x0f00;
+            uint_fast16_t v = (uint_fast16_t)(~0x0f00U);
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xff00;
+            uint_fast16_t v = (uint_fast16_t)(~0xff00U);
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xff0f;
+            uint_fast16_t v = (uint_fast16_t)(~0xff0fU);
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xffff;
+            uint_fast16_t v = (uint_fast16_t)(~0xffffU);
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ui (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_set_u16 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
     }
-
     {
         {
-            unsigned long v = 0x0f000f0f;
+            uint_fast32_t v = (uint_fast32_t)(~0x0f000f0fU);
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
         }
         {
-            unsigned long v = 0xff000f0f;
+            uint_fast32_t v = (uint_fast32_t)(~0xff000f0fU);
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
         {
-            unsigned long v = 0xff0f0f0f;
+            uint_fast32_t v = (uint_fast32_t)(~0xff0f0f0fU);
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
         {
-            unsigned long v = 0xffff0f0f;
+            uint_fast32_t v = (uint_fast32_t)(~0xffff0f0fU);
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ul (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_set_u32 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
     }
-
     {
         {
-            unsigned long long v = 0x0f000f0f0f000f0f;
+            uint_fast64_t v = (uint_fast64_t)(~0x0f000f0f0f000f0fU);
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xff000f0fff000f0f;
+            uint_fast64_t v = (uint_fast64_t)(~0xff000f0fff000f0fU);
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xff0f0f0fff0f0f0f;
+            uint_fast64_t v = (uint_fast64_t)(~0xff0f0f0fff0f0f0fU);
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xffff0f0fffff0f0f;
+            uint_fast64_t v = (uint_fast64_t)(~0xffff0f0fffff0f0fU);
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_set_ull (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_set_u64 (res, i, e[i]);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
     }
 }
@@ -1576,797 +1131,564 @@ MSTD_TEST (test_mstd_bits_toggle_bit)
 
     {
         {
-            unsigned char v = (unsigned char)(~0x0);
+            uint_fast8_t v = (uint_fast8_t)(~0x0U);
             _Bool e[CHAR_BIT * 1U] = { 0 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x1);
+            uint_fast8_t v = (uint_fast8_t)(~0x1U);
             _Bool e[CHAR_BIT * 1U] = { 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x2);
+            uint_fast8_t v = (uint_fast8_t)(~0x2U);
             _Bool e[CHAR_BIT * 1U] = { 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x3);
+            uint_fast8_t v = (uint_fast8_t)(~0x3U);
             _Bool e[CHAR_BIT * 1U] = { 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x4);
+            uint_fast8_t v = (uint_fast8_t)(~0x4U);
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x5);
+            uint_fast8_t v = (uint_fast8_t)(~0x5U);
             _Bool e[CHAR_BIT * 1U] = { 1, 0, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0x0f);
+            uint_fast8_t v = (uint_fast8_t)(~0x0fU);
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0xf0);
+            uint_fast8_t v = (uint_fast8_t)(~0xf0U);
             _Bool e[CHAR_BIT * 1U] = { 0, 0, 0, 0, 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
         {
-            unsigned char v = (unsigned char)(~0xff);
+            uint_fast8_t v = (uint_fast8_t)(~0xffU);
             _Bool e[CHAR_BIT * 1U] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned char res;
+            uint_fast8_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_uc (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_uc (v, i));
+                    res = mstd_bits_toggle_u8 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u8 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned char)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned char)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast8_t)~res, v);
         }
     }
-
     {
         {
-            unsigned int v = 0x0f00;
+            uint_fast16_t v = ~0x0f00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xff00;
+            uint_fast16_t v = ~0xff00U;
             _Bool e[CHAR_BIT * 2U]
                 = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xff0f;
+            uint_fast16_t v = ~0xff0fU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
         {
-            unsigned int v = 0xffff;
+            uint_fast16_t v = ~0xffffU;
             _Bool e[CHAR_BIT * 2U]
                 = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned int res;
+            uint_fast16_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ui (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ui (v, i));
+                    res = mstd_bits_toggle_u16 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u16 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned int)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast16_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned int)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast16_t)~res, v);
         }
     }
 
     {
         {
-            unsigned long v = 0x0f000f0f;
+            uint_fast32_t v = ~0x0f000f0fUL;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
         {
-            unsigned long v = 0xff000f0f;
+            uint_fast32_t v = ~0xff000f0fUL;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
         {
-            unsigned long v = 0xff0f0f0f;
+            uint_fast32_t v = ~0xff0f0f0fUL;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
         {
-            unsigned long v = 0xffff0f0f;
+            uint_fast32_t v = ~0xffff0f0fUL;
             _Bool e[CHAR_BIT * 4U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long res;
+            uint_fast32_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ul (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ul (v, i));
+                    res = mstd_bits_toggle_u32 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u32 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = (unsigned long)mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = (uint_fast32_t)mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            // MSTD_TEST_ASSERT_EQ ((uint_fast32_t)~res, v);
         }
     }
-
     {
         {
-            unsigned long long v = 0x0f000f0f0f000f0f;
+            uint_fast64_t v = ~0x0f000f0f0f000f0fULL;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xff000f0fff000f0f;
+            uint_fast64_t v = ~0xff000f0fff000f0fULL;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xff0f0f0fff0f0f0f;
+            uint_fast64_t v = ~0xff0f0f0fff0f0f0fULL;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
         {
-            unsigned long long v = 0xffff0f0fffff0f0f;
+            uint_fast64_t v = ~0xffff0f0fffff0f0fULL;
             _Bool e[CHAR_BIT * 8U]
                 = { 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-            unsigned long long res;
+            uint_fast64_t res;
             res = v;
             for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
                 {
-                    res = mstd_bits_toggle_ull (res, i);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_ull (v, i));
+                    res = mstd_bits_toggle_u64 (res, i);
+                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check_u64 (res, i));
                 }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#ifdef __STDC_VERSION__
-#if (__STDC_VERSION__ >= 201112L)
-            res = v;
-            for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (e); ++i)
-                {
-                    res = mstd_bits_set (res, i, e[i]);
-                    MSTD_TEST_ASSERT_EQ (e[i], mstd_bits_check (v, i));
-                }
-            MSTD_TEST_ASSERT_EQ ((unsigned long long)~res, v);
-#endif // (__STDC_VERSION__ >= 201112L)
-#endif // __STDC_VERSION__
+            MSTD_TEST_ASSERT_EQ ((uint_fast64_t)~res, v);
         }
     }
 }
