@@ -6,9 +6,11 @@
 #include "mstd_algo.h"
 #include "mstd_alloc.h"
 #include "mstd_arr.h"
+#include "mstd_bits.h"
 #include "mstd_ilist.h"
 #include "mstd_macro.h"
 #include "mstd_span.h"
+#include "mstd_strview.h"
 #include "mstd_test.h"
 #include "mstd_view.h"
 
@@ -26,6 +28,10 @@
 #include "mstd_arr.h"
 #undef MSTD_ARR_IMPL
 
+#define MSTD_BITS_IMPL
+#include "mstd_bits.h"
+#undef MSTD_BITS_IMPL
+
 #define MSTD_ILIST_IMPL
 #include "mstd_ilist.h"
 #undef MSTD_ILIST_IMPL
@@ -35,6 +41,10 @@
 #define MSTD_SPAN_IMPL
 #include "mstd_span.h"
 #undef MSTD_SPAN_IMPL
+
+#define MSTD_STRVIEW_IMPL
+#include "mstd_strview.h"
+#undef MSTD_STRVIEW_IMPL
 
 #define MSTD_TEST_IMPL
 #include "mstd_test.h"
