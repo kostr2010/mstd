@@ -103,13 +103,10 @@ mstd_islistq_next_const (const mstd_islistq_node *_Nonnull n);
 
 #endif // MSTD_ISLISTQ_H_INCLUDE_GUARD
 
-#define MSTD_ISLISTQ_IMPL
 #ifdef MSTD_ISLISTQ_IMPL
 
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-
-#include <string.h>
 
 #ifdef MSTD_MAKE_STATIC
 #define MSTD_API static
@@ -279,8 +276,11 @@ mstd_islistq_back (mstd_islistq_head *_Nonnull h)
 {
     MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
 
-    return (mstd_islistq_node *)((
-        void *)((char *)(h->end) - offsetof (mstd_islistq_node, next)));
+    _Static_assert (
+        offsetof (mstd_islistq_node, next) == 0,
+        "This cast only works if the 'next' field is the first field");
+
+    return (mstd_islistq_node *)(h->end);
 }
 
 MSTD_API const mstd_islistq_node *
@@ -288,9 +288,11 @@ mstd_islistq_back_const (const mstd_islistq_head *_Nonnull h)
 {
     MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
 
-    return (const mstd_islistq_node *)((
-        const void *)((const char *)(h->end)
-                      - offsetof (mstd_islistq_node, next)));
+    _Static_assert (
+        offsetof (mstd_islistq_node, next) == 0,
+        "This cast only works if the 'next' field is the first field");
+
+    return (const mstd_islistq_node *)(h->end);
 }
 
 MSTD_API mstd_islistq_node *

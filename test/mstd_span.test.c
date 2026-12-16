@@ -2,13 +2,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MSTD_SPAN_IMPL
-#include "include/mstd_span.h"
+#include "util/custom_allocators.h"
+#include "util/test_helpers.h"
+
+#include "include/mstd_macro.h"
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
 
-#include "include/mstd_macro.h"
+#define MSTD_SPAN_IMPL
+#define MSTD_MAKE_STATIC
+#include "include/mstd_span.h"
 
 MSTD_TEST (test_mstd_span_basic)
 {
@@ -188,33 +192,14 @@ MSTD_TEST (test_mstd_span_basic_int)
     }
 }
 
-MSTD_TEST_SUITE (test_suite_mstd_span, test_mstd_span_basic,
-                 test_mstd_span_basic_int);
-
-static void
-mstd_span_pretest (mstd_test test, void *_Nullable env,
-                   mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (env);
-    MSTD_MACRO_UNUSED_VAR (params);
-
-    printf ("Running test %s \n", test.name);
-}
-
-static void
-mstd_span_posttest (mstd_test test, void *_Nullable env,
-                    mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (test);
-    MSTD_MACRO_UNUSED_VAR (env);
-    MSTD_MACRO_UNUSED_VAR (params);
-}
+MSTD_TEST_SUITE (tests, test_mstd_span_basic, test_mstd_span_basic_int);
 
 int
 main (void)
 {
-    if (mstd_test_suite_run (test_suite_mstd_span, NULL, MSTD_TEST_PARAMS_NONE,
-                             mstd_span_pretest, mstd_span_posttest)
+    TestEnv tenv = { 0 };
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
+                             posttest)
         != 0)
         {
             return EXIT_FAILURE;

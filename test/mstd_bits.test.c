@@ -2,13 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MSTD_BITS_IMPL
-#include "include/mstd_bits.h"
+#include "util/test_helpers.h"
+
+#include "include/mstd_macro.h"
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
 
-#include "include/mstd_macro.h"
+#define MSTD_BITS_IMPL
+#define MSTD_MAKE_STATIC
+#include "include/mstd_bits.h"
 
 struct test_case_u8
 {
@@ -515,34 +518,15 @@ MSTD_TEST (test_mstd_bits_toggle_bit)
         }
 }
 
-MSTD_TEST_SUITE (test_suite_mstd_bits, test_mstd_bits_check_bit,
-                 test_mstd_bits_set_same_bit, test_mstd_bits_set_bit,
-                 test_mstd_bits_toggle_bit);
-
-static void
-mstd_bits_pretest (mstd_test test, void *_Nullable env,
-                   mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (env);
-    MSTD_MACRO_UNUSED_VAR (params);
-
-    printf ("Running test %s \n", test.name);
-}
-
-static void
-mstd_bits_posttest (mstd_test test, void *_Nullable env,
-                    mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (test);
-    MSTD_MACRO_UNUSED_VAR (env);
-    MSTD_MACRO_UNUSED_VAR (params);
-}
+MSTD_TEST_SUITE (tests, test_mstd_bits_check_bit, test_mstd_bits_set_same_bit,
+                 test_mstd_bits_set_bit, test_mstd_bits_toggle_bit);
 
 int
 main (void)
 {
-    if (mstd_test_suite_run (test_suite_mstd_bits, NULL, MSTD_TEST_PARAMS_NONE,
-                             mstd_bits_pretest, mstd_bits_posttest)
+    TestEnv tenv = { 0 };
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
+                             posttest)
         != 0)
         {
             return EXIT_FAILURE;

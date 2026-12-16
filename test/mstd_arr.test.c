@@ -1,18 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MSTD_ARR_IMPL
-#include "include/mstd_arr.h"
+#include "util/custom_allocators.h"
+#include "util/test_helpers.h"
+
+#include "include/mstd_macro.h"
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
 
-#include "include/mstd_macro.h"
-#include "test/util/custom_allocators.h"
+#define MSTD_ARR_IMPL
+#define MSTD_MAKE_STATIC
+#include "include/mstd_arr.h"
 
 MSTD_TEST (test_mstd_arr_empty)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
     int *a = NULL;
 
     MSTD_MACRO_SCOPE (a = mstd_arr_new (int, alloc), mstd_arr_delete (a))
@@ -24,7 +27,7 @@ MSTD_TEST (test_mstd_arr_empty)
 
 MSTD_TEST (test_mstd_arr_basic)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
     unsigned *a = NULL;
 
     MSTD_MACRO_SCOPE (a = mstd_arr_new (unsigned, alloc), mstd_arr_delete (a))
@@ -60,7 +63,7 @@ MSTD_TEST (test_mstd_arr_basic)
 
 MSTD_TEST (test_mstd_arr_resizing)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
     int *a = NULL;
 
     MSTD_MACRO_SCOPE (a = mstd_arr_new (int, alloc), mstd_arr_delete (a))
@@ -128,7 +131,7 @@ MSTD_TEST (test_mstd_arr_resizing)
 
 MSTD_TEST (test_mstd_arr_copy)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
     int *a = NULL;
     int *a_cpy = NULL;
 
@@ -159,41 +162,16 @@ MSTD_TEST (test_mstd_arr_copy)
     }
 }
 
-MSTD_TEST_SUITE (test_suite_mstd_arr, test_mstd_arr_empty, test_mstd_arr_basic,
+MSTD_TEST_SUITE (tests, test_mstd_arr_empty, test_mstd_arr_basic,
                  test_mstd_arr_resizing, test_mstd_arr_copy);
-
-static void
-mstd_arr_pretest (mstd_test test, void *_Nullable env, mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (params);
-    printf ("Running test %s \n", test.name);
-
-    mstd_alloc *alloc = (mstd_alloc *)(env);
-    tracking_resource *resource = (tracking_resource *)(alloc->resource);
-    MSTD_TEST_ASSERT (resource->allocated == 0);
-}
-
-static void
-mstd_arr_posttest (mstd_test test, void *_Nullable env,
-                   mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (test);
-    MSTD_MACRO_UNUSED_VAR (params);
-
-    mstd_alloc *alloc = (mstd_alloc *)(env);
-    tracking_resource *resource = (tracking_resource *)(alloc->resource);
-    MSTD_TEST_ASSERT (resource->allocated == 0);
-}
 
 int
 main (void)
 {
-    tracking_resource r = { .allocated = 0 };
-    mstd_alloc alloc = tracking_alloc_new (&r);
-
-    if (mstd_test_suite_run (test_suite_mstd_arr, &alloc,
-                             MSTD_TEST_PARAMS_NONE, mstd_arr_pretest,
-                             mstd_arr_posttest)
+    TestEnv tenv = { 0 };
+    tenv.alloc = stdlib_alloc_new ();
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
+                             posttest)
         != 0)
         {
             return EXIT_FAILURE;

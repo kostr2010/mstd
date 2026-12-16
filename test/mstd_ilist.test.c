@@ -1,19 +1,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "util/custom_allocators.h"
+#include "util/test_helpers.h"
+
+#include "include/mstd_macro.h"
+
 #define MSTD_ARR_IMPL
 #include "include/mstd_arr.h"
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
 
-// make static to catch not covered API
 #define MSTD_MAKE_STATIC
 #define MSTD_ILIST_IMPL
 #include "include/mstd_ilist.h"
-
-#include "include/mstd_macro.h"
-#include "util/custom_allocators.h"
 
 struct int_node
 {
@@ -187,7 +188,7 @@ MSTD_TEST (test_mstd_ilist_insert)
 
 MSTD_TEST (test_mstd_ilist_array_based)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
     const size_t elem_cap = 100U;
 
@@ -226,7 +227,7 @@ MSTD_TEST (test_mstd_ilist_array_based)
 
 MSTD_TEST (test_mstd_ilist_iteration)
 {
-    const mstd_alloc alloc = *((mstd_alloc *)(env));
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
     mstd_ilist_new (l);
 
@@ -275,43 +276,16 @@ MSTD_TEST (test_mstd_ilist_iteration)
     }
 }
 
-MSTD_TEST_SUITE (test_suite_mstd_ilist, test_mstd_ilist_simple,
-                 test_mstd_ilist_insert, test_mstd_ilist_array_based,
-                 test_mstd_ilist_iteration);
-
-static void
-mstd_ilist_pretest (mstd_test test, void *_Nullable env,
-                    mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (params);
-    printf ("Running test %s \n", test.name);
-
-    mstd_alloc *alloc = (mstd_alloc *)(env);
-    tracking_resource *resource = (tracking_resource *)(alloc->resource);
-    MSTD_TEST_ASSERT (resource->allocated == 0);
-}
-
-static void
-mstd_ilist_posttest (mstd_test test, void *_Nullable env,
-                     mstd_test_params params)
-{
-    MSTD_MACRO_UNUSED_VAR (test);
-    MSTD_MACRO_UNUSED_VAR (params);
-
-    mstd_alloc *alloc = (mstd_alloc *)(env);
-    tracking_resource *resource = (tracking_resource *)(alloc->resource);
-    MSTD_TEST_ASSERT (resource->allocated == 0);
-}
+MSTD_TEST_SUITE (tests, test_mstd_ilist_simple, test_mstd_ilist_insert,
+                 test_mstd_ilist_array_based, test_mstd_ilist_iteration);
 
 int
 main (void)
 {
-    tracking_resource r = { .allocated = 0 };
-    mstd_alloc alloc = tracking_alloc_new (&r);
-
-    if (mstd_test_suite_run (test_suite_mstd_ilist, &alloc,
-                             MSTD_TEST_PARAMS_NONE, mstd_ilist_pretest,
-                             mstd_ilist_posttest)
+    TestEnv tenv = { 0 };
+    tenv.alloc = stdlib_alloc_new ();
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
+                             posttest)
         != 0)
         {
             return EXIT_FAILURE;

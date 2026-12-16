@@ -97,8 +97,8 @@ MSTD_API int mstd_test_run (mstd_test test, void *_Nullable env,
  */
 MSTD_API int mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
                                   mstd_test_params params,
-                                  mstd_test_callback _Nullable pretest,
-                                  mstd_test_callback _Nullable posttest);
+                                  mstd_test_callback _Nullable pretest_cb,
+                                  mstd_test_callback _Nullable posttest_cb);
 
 #undef MSTD_API
 
@@ -164,8 +164,8 @@ mstd_test_run (mstd_test test, void *_Nullable env, mstd_test_params params)
 MSTD_API int
 mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
                      mstd_test_params params,
-                     mstd_test_callback _Nullable pretest,
-                     mstd_test_callback _Nullable posttest)
+                     mstd_test_callback _Nullable pretest_cb,
+                     mstd_test_callback _Nullable posttest_cb)
 {
     MSTD_ASSERT (mstd_test_suite_verify (suite) == 0);
 
@@ -174,15 +174,15 @@ mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
     for (size_t i = 0; i < suite.tests_count; ++i)
         {
             mstd_test test = suite.tests[i];
-            if (pretest)
+            if (pretest_cb)
                 {
-                    pretest (test, env, params);
+                    pretest_cb (test, env, params);
                 }
             // TODO: add proper test result handling
             mstd_test_run (test, env, MSTD_TEST_PARAMS_NONE);
-            if (posttest)
+            if (posttest_cb)
                 {
-                    posttest (test, env, params);
+                    posttest_cb (test, env, params);
                 }
         }
 

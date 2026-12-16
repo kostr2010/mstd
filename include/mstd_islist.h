@@ -33,6 +33,11 @@
 // Based on the:
 // - https://man7.org/linux/man-pages/man3/slist.3.html
 // - https://github.com/freebsd/freebsd-src/blob/main/sys/sys/queue.h
+// Disadvantages:
+// - No trivial access to back element
+// Advantages:
+// - Smallest memory footprint
+// - No runtime overhead on push / pop
 // Use when:
 // - LIFO stack
 
@@ -90,8 +95,6 @@ mstd_islist_next_const (const mstd_islist_node *_Nonnull n);
 
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-
-#include <string.h>
 
 #ifdef MSTD_MAKE_STATIC
 #define MSTD_API static
