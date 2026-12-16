@@ -185,7 +185,7 @@ mstd_islist_is_empty (mstd_islist_head h)
 MSTD_API _Bool
 mstd_islist_is_back (mstd_islist_node n)
 {
-    MSTD_ASSERT (mstd_islist_node_check (h) == 0);
+    MSTD_ASSERT (mstd_islist_node_check (n) == 0);
 
     return n.next == NULL;
 }
