@@ -8,6 +8,7 @@
 #include "mstd_arr.h"
 #include "mstd_bits.h"
 #include "mstd_ilist.h"
+#include "mstd_islist.h"
 #include "mstd_macro.h"
 #include "mstd_span.h"
 #include "mstd_strview.h"
@@ -35,6 +36,10 @@
 #define MSTD_ILIST_IMPL
 #include "mstd_ilist.h"
 #undef MSTD_ILIST_IMPL
+
+#define MSTD_ISLIST_IMPL
+#include "mstd_islist.h"
+#undef MSTD_ISLIST_IMPL
 
 #include "mstd_macro.h"
 

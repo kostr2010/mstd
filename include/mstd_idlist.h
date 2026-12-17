@@ -17,8 +17,6 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
-
-
 #undef MSTD_API
 
 #endif // MSTD_IDLIST_H_INCLUDE_GUARD
@@ -27,8 +25,6 @@
 
 #include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
-
-#include <string.h>
 
 #ifdef MSTD_MAKE_STATIC
 #define MSTD_API static
@@ -45,8 +41,16 @@
         }
 
 MSTD_INTERNAL int
+mstd_idlist_head_check (const mstd_ilist_head *h)
+{
+    MSTD_ERROR_IF_TRUE (h == NULL);
+    return 0;
+}
+
+MSTD_INTERNAL int
 mstd_idlist_node_check (const mstd_ilist_node *n)
 {
+    MSTD_ERROR_IF_TRUE (n == NULL);
     return 0;
 }
 
