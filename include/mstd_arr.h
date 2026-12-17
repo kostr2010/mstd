@@ -95,6 +95,7 @@ MSTD_API mstd_arr_header *mstd_arr_get_header (void *_Nonnull arr);
 #define mstd_arr_front(arr) (arr)
 /**
  * @brief Get last element of the `arr`;
+ * Behaviour is undefined if `mstd_arr_len(arr) == 0`;
  */
 #define mstd_arr_back(arr) ((arr) + ((mstd_arr_len (arr)) - 1))
 
@@ -133,6 +134,7 @@ MSTD_API void *mstd_arr_fit_exact (void *_Nonnull arr, size_t count);
 
 /**
  * @brief Shrink `arr` length by one;
+ * Current length should be greater than zero;
  * Does not change the capacity of the `arr`; Thus, does not reallocate data;
  */
 MSTD_API void mstd_arr_pop (void *_Nonnull arr);
@@ -397,6 +399,7 @@ MSTD_API void
 mstd_arr_pop (void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
+    MSTD_ASSERT (mstd_arr_len (arr) > 0);
 
     mstd_arr_header *h = (mstd_arr_header *)mstd_arr_get_header (arr);
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
