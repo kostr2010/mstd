@@ -17,6 +17,18 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
+// https://man.freebsd.org/cgi/man.cgi?query=queue&sektion=3
+// https://github.com/freebsd/freebsd-src/blob/main/share/man/man3/queue.3
+// https://github.com/freebsd/freebsd-src/blob/main/sys/sys/queue.h
+// https://man7.org/linux/man-pages/man3/circleq.3.html
+// https://man7.org/linux/man-pages/man3/tailq.3.html
+// https://man7.org/linux/man-pages/man3/list.3.html
+// https://man7.org/linux/man-pages/man3/stailq.3.html
+// https://man7.org/linux/man-pages/man7/queue.7.html
+// https://codebrowser.dev/glibc/glibc/misc/sys/queue.h.html
+// https://www.kernel.org/doc/html/latest/core-api/list.html
+// https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/singly-and-doubly-linked-lists
+
 #undef MSTD_API
 
 #endif // MSTD_IDLISTQ_H_INCLUDE_GUARD

@@ -17,18 +17,6 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
-// https://man.freebsd.org/cgi/man.cgi?query=queue&sektion=3
-// https://github.com/freebsd/freebsd-src/blob/main/share/man/man3/queue.3
-// https://github.com/freebsd/freebsd-src/blob/main/sys/sys/queue.h
-// https://man7.org/linux/man-pages/man3/circleq.3.html
-// https://man7.org/linux/man-pages/man3/tailq.3.html
-// https://man7.org/linux/man-pages/man3/list.3.html
-// https://man7.org/linux/man-pages/man3/stailq.3.html
-// https://man7.org/linux/man-pages/man7/queue.7.html
-// https://codebrowser.dev/glibc/glibc/misc/sys/queue.h.html
-// https://www.kernel.org/doc/html/latest/core-api/list.html
-// https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/singly-and-doubly-linked-lists
-
 // Singly-linked list; With back-reference;
 // Based on the:
 // - https://man7.org/linux/man-pages/man3/stailq.3.html
@@ -76,11 +64,11 @@ MSTD_API void mstd_islistq_push_back (mstd_islistq_head *_Nonnull h,
                                       mstd_islistq_node *_Nonnull n);
 
 MSTD_API void mstd_islistq_push_after (mstd_islistq_head *_Nonnull h,
-                                       mstd_islistq_node *_Nonnull before,
-                                       mstd_islistq_node *_Nonnull after);
+                                       mstd_islistq_node *_Nonnull pos,
+                                       mstd_islistq_node *_Nonnull n);
 MSTD_API mstd_islistq_node *
 mstd_islistq_pop_after (mstd_islistq_head *_Nonnull h,
-                        mstd_islistq_node *_Nonnull n);
+                        mstd_islistq_node *_Nonnull pos);
 
 MSTD_API void mstd_islistq_concat (mstd_islistq_head *_Nonnull l,
                                    mstd_islistq_head *_Nonnull r);
@@ -187,37 +175,37 @@ mstd_islistq_push_back (mstd_islistq_head *_Nonnull h,
 
 MSTD_API void
 mstd_islistq_push_after (mstd_islistq_head *_Nonnull h,
-                         mstd_islistq_node *_Nonnull before,
-                         mstd_islistq_node *_Nonnull after)
+                         mstd_islistq_node *_Nonnull pos,
+                         mstd_islistq_node *_Nonnull n)
 {
     MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
-    MSTD_ASSERT (mstd_islistq_node_check (before) == 0);
-    MSTD_ASSERT (mstd_islistq_node_check (after) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
-    const mstd_islistq_node node_before = *before;
-    if (mstd_islist_is_back (node_before))
+    const mstd_islistq_node node_pos = *pos;
+    if (mstd_islist_is_back (node_pos))
         {
-            mstd_islistq_push_back (h, after);
+            mstd_islistq_push_back (h, n);
             return;
         }
 
-    after->next = mstd_islistq_next (node_before);
-    before->next = after;
+    n->next = mstd_islistq_next (node_pos);
+    pos->next = n;
 }
 
 MSTD_API mstd_islistq_node *
 mstd_islistq_pop_after (mstd_islistq_head *_Nonnull h,
-                        mstd_islistq_node *_Nonnull n)
+                        mstd_islistq_node *_Nonnull pos)
 {
     MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
-    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
 
-    const mstd_islistq_node node_n = *n;
-    mstd_islistq_node *pop = mstd_islistq_next (node_n);
-    n->next = mstd_islistq_next (*pop);
-    if (mstd_islist_is_back (node_n))
+    const mstd_islistq_node node_pos = *pos;
+    mstd_islistq_node *pop = mstd_islistq_next (node_pos);
+    pos->next = mstd_islistq_next (*pop);
+    if (mstd_islist_is_back (node_pos))
         {
-            h->end = &(n->next);
+            h->end = &(pos->next);
         }
     return pop;
 }
