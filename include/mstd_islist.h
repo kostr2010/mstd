@@ -17,6 +17,7 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
+// mstd_i(ntrusive)s(ingly-linked)list
 // Singly-linked list; No back-reference;
 // Based on the:
 // - https://man7.org/linux/man-pages/man3/slist.3.html
@@ -28,6 +29,11 @@
 // - No runtime overhead on push / pop
 // Use when:
 // - LIFO stack
+
+// TODO: unify with the other lists the signature of the non-modifying API
+// either we should receive const pointer or value. but for *q lists we can not
+// just copy in the most common case -- empty list, it will not pass the header
+// check
 
 struct mstd_islist_node;
 typedef struct mstd_islist_node mstd_islist_node;
@@ -61,7 +67,7 @@ MSTD_API void mstd_islist_init (mstd_islist_head *_Nonnull lst);
 
 /**
  * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
+ * Overrides the values of the fields in `n`;
  */
 MSTD_API void mstd_islist_push_front (mstd_islist_head *_Nonnull lst,
                                       mstd_islist_node *_Nonnull n);
@@ -74,43 +80,40 @@ MSTD_API mstd_islist_node *
 mstd_islist_pop_front (mstd_islist_head *_Nonnull lst);
 
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
- * @returns 1 is list is empty, 0 otherwise;
+ * @brief Push the node `n` immediately after the element `pos`;
+ * Overrides the values of the fields in `n`;
  */
 MSTD_API void mstd_islist_push_after (mstd_islist_node *_Nonnull pos,
                                       mstd_islist_node *_Nonnull n);
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
- * @returns 1 is list is empty, 0 otherwise;
+ * @brief Remove the node immediately after the element `pos`;
+ * `pos` should not be the back element of the list;
+ * @returns Pointer to the removed element;
  */
 MSTD_API mstd_islist_node *
 mstd_islist_pop_after (mstd_islist_node *_Nonnull pos);
 
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
+ * @brief Check if the list `lst` is empty;
  * @returns 1 is list is empty, 0 otherwise;
  */
 MSTD_API _Bool mstd_islist_is_empty (mstd_islist_head lst);
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
- * @returns 1 is list is empty, 0 otherwise;
+ * @brief Check in the node `n` is the last element of the list;
+ * @returns 1 is node is the last element of the list, 0 otherwise;
  */
 MSTD_API _Bool mstd_islist_is_back (mstd_islist_node n);
 
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
- * @returns 1 is list is empty, 0 otherwise;
+ * @brief Get first element of the list `lst`;
+ * `lst` should be non-empty;
+ * @returns Pointer to the first element of the list;
  */
 MSTD_API mstd_islist_node *mstd_islist_front (mstd_islist_head lst);
 /**
- * @brief Push the node `n` to the front of the list `lst`;
- * Overrides any data previously held by `n`;
- * @returns 1 is list is empty, 0 otherwise;
+ * @brief Get the next element of the list element `n`;
+ * If `n` is the back element, the next element is NULL;
+ * @returns Pointer to the next element if it exists, NULL otherwise;
  */
 MSTD_API mstd_islist_node *mstd_islist_next (mstd_islist_node n);
 
@@ -120,7 +123,7 @@ MSTD_API mstd_islist_node *mstd_islist_next (mstd_islist_node n);
 
 #ifdef MSTD_ISLIST_IMPL
 
-#include <assert.lst>
+#include <assert.h>
 #define MSTD_ASSERT(cond) assert (cond)
 
 #ifdef MSTD_MAKE_STATIC
@@ -156,6 +159,7 @@ mstd_islist_init (mstd_islist_head *_Nonnull lst)
 {
     MSTD_ASSERT (lst != NULL);
     lst->front = NULL;
+    MSTD_ASSERT (mstd_islist_head_check (lst) == 0);
 }
 
 MSTD_API void
@@ -169,6 +173,9 @@ mstd_islist_push_front (mstd_islist_head *_Nonnull lst,
     // It results in an error forthe empty lists;
     n->next = lst->front;
     lst->front = n;
+
+    MSTD_ASSERT (mstd_islist_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islist_node_check (n) == 0);
 }
 
 MSTD_API mstd_islist_node *
@@ -178,7 +185,11 @@ mstd_islist_pop_front (mstd_islist_head *_Nonnull lst)
     MSTD_ASSERT (mstd_islist_is_empty (*lst) == 0);
 
     mstd_islist_node *pop = mstd_islist_front (*lst);
+    MSTD_ASSERT (mstd_islist_node_check (pop) == 0);
+
     lst->front = mstd_islist_next (*pop);
+    MSTD_ASSERT (mstd_islist_head_check (lst) == 0);
+
     return pop;
 }
 
@@ -191,6 +202,9 @@ mstd_islist_push_after (mstd_islist_node *_Nonnull pos,
 
     n->next = mstd_islist_next (*pos);
     pos->next = n;
+
+    MSTD_ASSERT (mstd_islist_node_check (pos) == 0);
+    MSTD_ASSERT (mstd_islist_node_check (n) == 0);
 }
 
 MSTD_API mstd_islist_node *
@@ -200,7 +214,11 @@ mstd_islist_pop_after (mstd_islist_node *_Nonnull pos)
     MSTD_ASSERT (mstd_islist_is_back (*pos) == 0);
 
     mstd_islist_node *pop = mstd_islist_next (*pos);
+    MSTD_ASSERT (mstd_islist_node_check (pop) == 0);
+
     pos->next = mstd_islist_next (*pop);
+    MSTD_ASSERT (mstd_islist_node_check (pos) == 0);
+
     return pop;
 }
 
@@ -210,7 +228,7 @@ mstd_islist_is_empty (mstd_islist_head lst)
     MSTD_ASSERT (mstd_islist_head_check (&lst) == 0);
 
     // NOTE: Do not use mstd_islist_front here;
-    // It results in an error forthe empty lists;
+    // It results in an error for the empty lists;
     return lst.front == NULL;
 }
 

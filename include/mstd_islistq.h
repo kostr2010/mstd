@@ -17,6 +17,7 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
+// mstd_i(ntrusive)s(ingly-linked)listq(ueue)
 // Singly-linked list; With back-reference;
 // Based on the:
 // - https://man7.org/linux/man-pages/man3/stailq.3.html
@@ -25,15 +26,21 @@
 // - Additional conditional expressions on push_front, push_after etc.
 // - Empty islistq IS NOT COPYABLE due to pointer to the end
 // Advantages:
-// - O(1) push_back, back, concat
+// - O(1) push_back, back, concat etc.
 // Use when:
 // - FIFO queue
 
+// TODO: unify with the other lists the signature of the non-modifying API
+// either we should receive const pointer or value. but for *q lists we can not
+// just copy in the most common case -- empty list, it will not pass the header
+// check
+
+struct mstd_islistq_node;
+typedef struct mstd_islistq_node mstd_islistq_node;
 struct mstd_islistq_node
 {
     mstd_islistq_node *next;
 };
-typedef struct mstd_islistq_node mstd_islistq_node;
 
 struct mstd_islistq_head
 {
@@ -53,32 +60,90 @@ typedef struct mstd_islistq_head mstd_islistq_head;
 #define mstd_islistq_node_deref_const(node_ptr, T, prop)                      \
     ((const T *)((const void *)((const char *)node_ptr - offsetof (T, prop))))
 
-MSTD_API void mstd_islistq_init (mstd_islistq_head *_Nonnull h);
+/**
+ * @brief Initialize empty list at adress `lst`;
+ * Overrides any data previously held by `lst`;
+ */
+MSTD_API void mstd_islistq_init (mstd_islistq_head *_Nonnull lst);
 
-MSTD_API void mstd_islistq_push_front (mstd_islistq_head *_Nonnull h,
+/**
+ * @brief Push the node `n` to the front of the list `lst`;
+ * Overrides the values of the fields in `n`;
+ */
+MSTD_API void mstd_islistq_push_front (mstd_islistq_head *_Nonnull lst,
                                        mstd_islistq_node *_Nonnull n);
+/**
+ * @brief Remove the first element of the `lst`;
+ * `lst` should be non-empty;
+ * @returns Pointer to the removed element;
+ */
 MSTD_API mstd_islistq_node *
-mstd_islistq_pop_front (mstd_islistq_head *_Nonnull h);
+mstd_islistq_pop_front (mstd_islistq_head *_Nonnull lst);
 
-MSTD_API void mstd_islistq_push_back (mstd_islistq_head *_Nonnull h,
+/**
+ * @brief Push the node `n` to the back of the list `lst`;
+ * Overrides the values of the fields in `n`;
+ */
+MSTD_API void mstd_islistq_push_back (mstd_islistq_head *_Nonnull lst,
                                       mstd_islistq_node *_Nonnull n);
 
-MSTD_API void mstd_islistq_push_after (mstd_islistq_head *_Nonnull h,
+/**
+ * @brief Push the node `n` immediately after the element `pos`;
+ * `lst` is the list `pos` belongs to;
+ * Overrides the values of the fields in `n`;
+ */
+MSTD_API void mstd_islistq_push_after (mstd_islistq_head *_Nonnull lst,
                                        mstd_islistq_node *_Nonnull pos,
                                        mstd_islistq_node *_Nonnull n);
+/**
+ * @brief Remove the node immediately after the element `pos`;
+ * `lst` is the list `pos` belongs to;
+ * `pos` should not be the back element of the list;
+ * @returns Pointer to the removed element;
+ */
 MSTD_API mstd_islistq_node *
-mstd_islistq_pop_after (mstd_islistq_head *_Nonnull h,
+mstd_islistq_pop_after (mstd_islistq_head *_Nonnull lst,
                         mstd_islistq_node *_Nonnull pos);
 
+/**
+ * @brief Append elements of the list `r` to the end of the list `l`;
+ * After concatenation, list `r` is a valid empty list;
+ */
 MSTD_API void mstd_islistq_concat (mstd_islistq_head *_Nonnull l,
                                    mstd_islistq_head *_Nonnull r);
 
-MSTD_API _Bool mstd_islistq_is_empty (mstd_islistq_head h);
-MSTD_API _Bool mstd_islist_is_back (mstd_islistq_node n);
+/**
+ * @brief Check if the list `lst` is empty;
+ * @returns 1 is list is empty, 0 otherwise;
+ */
+MSTD_API _Bool mstd_islistq_is_empty (const mstd_islistq_head *_Nonnull lst);
+/**
+ * @brief Check in the node `n` is the last element of the list;
+ * @returns 1 is node is the last element of the list, 0 otherwise;
+ */
+MSTD_API _Bool mstd_islistq_is_back (const mstd_islistq_node *_Nonnull n);
 
-MSTD_API mstd_islistq_node *mstd_islistq_front (mstd_islistq_head h);
-MSTD_API mstd_islistq_node *mstd_islistq_back (mstd_islistq_head h);
-MSTD_API mstd_islistq_node *mstd_islistq_next (mstd_islistq_node n);
+/**
+ * @brief Get first element of the list `lst`;
+ * `lst` should be non-empty;
+ * @returns Pointer to the first element of the list;
+ */
+MSTD_API mstd_islistq_node *
+mstd_islistq_front (const mstd_islistq_head *_Nonnull lst);
+/**
+ * @brief Get last element of the list `lst`;
+ * `lst` should be non-empty;
+ * @returns Pointer to the last element of the list;
+ */
+MSTD_API mstd_islistq_node *
+mstd_islistq_back (const mstd_islistq_head *_Nonnull lst);
+/**
+ * @brief Get the next element of the list element `n`;
+ * If `n` is the back element, the next element is NULL;
+ * @returns Pointer to the next element if it exists, NULL otherwise;
+ */
+MSTD_API mstd_islistq_node *
+mstd_islistq_next (const mstd_islistq_node *_Nonnull n);
 
 #undef MSTD_API
 
@@ -104,11 +169,11 @@ MSTD_API mstd_islistq_node *mstd_islistq_next (mstd_islistq_node n);
         }
 
 MSTD_INTERNAL int
-mstd_islistq_head_check (const mstd_islistq_head *h)
+mstd_islistq_head_check (const mstd_islistq_head *lst)
 {
-    MSTD_ERROR_IF_TRUE (h == NULL);
-    MSTD_ERROR_IF_TRUE (h->end == NULL);
-    MSTD_ERROR_IF_TRUE (*(h->end) != NULL);
+    MSTD_ERROR_IF_TRUE (lst == NULL);
+    MSTD_ERROR_IF_TRUE (lst->end == NULL);
+    MSTD_ERROR_IF_TRUE (*(lst->end) != NULL);
     return 0;
 }
 
@@ -120,93 +185,112 @@ mstd_islistq_node_check (const mstd_islistq_node *n)
 }
 
 MSTD_API void
-mstd_islistq_init (mstd_islistq_head *_Nonnull h)
+mstd_islistq_init (mstd_islistq_head *_Nonnull lst)
 {
-    MSTD_ASSERT (h != NULL);
-    h->front = NULL;
-    h->end = &(h->front);
-    MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
+    MSTD_ASSERT (lst != NULL);
+    lst->front = NULL;
+    lst->end = &(lst->front);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
 }
 
 MSTD_API void
-mstd_islistq_push_front (mstd_islistq_head *_Nonnull h,
+mstd_islistq_push_front (mstd_islistq_head *_Nonnull lst,
                          mstd_islistq_node *_Nonnull n)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
     MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
-    const mstd_islistq_head head = *h;
-    if (mstd_islistq_is_empty (head))
+    // NOTE: Do not use mstd_islistq_front here;
+    // It results in an error for the empty lists;
+    n->next = lst->front;
+    if (mstd_islistq_is_empty (lst))
         {
-            h->end = &(n->next);
+            lst->end = &(n->next);
         }
+    lst->front = n;
 
-    n->next = mstd_islistq_front (head);
-    h->front = n;
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 }
 
 MSTD_API mstd_islistq_node *
-mstd_islistq_pop_front (mstd_islistq_head *_Nonnull h)
+mstd_islistq_pop_front (mstd_islistq_head *_Nonnull lst)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
-    MSTD_ASSERT (mstd_islistq_is_empty (*h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_is_empty (lst) == 0);
 
-    mstd_islistq_node *pop = mstd_islistq_front (*h);
-    const mstd_islistq_node node_pop = *pop;
-    h->front = mstd_islistq_next (node_pop);
-    if (mstd_islist_is_back (node_pop))
+    mstd_islistq_node *pop = mstd_islistq_front (lst);
+    MSTD_ASSERT (mstd_islistq_node_check (pop) == 0);
+
+    lst->front = mstd_islistq_next (pop);
+    if (mstd_islistq_is_back (pop))
         {
-            h->end = &(h->front);
+            lst->end = &(lst->front);
         }
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+
     return pop;
 }
 
 MSTD_API void
-mstd_islistq_push_back (mstd_islistq_head *_Nonnull h,
+mstd_islistq_push_back (mstd_islistq_head *_Nonnull lst,
                         mstd_islistq_node *_Nonnull n)
 {
-    MSTD_ASSERT (mstd_islistq_node_check (h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
     MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
     n->next = NULL;
-    *(h->end) = n;
-    h->end = &(n->next);
+    *(lst->end) = n;
+    lst->end = &(n->next);
+
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 }
 
 MSTD_API void
-mstd_islistq_push_after (mstd_islistq_head *_Nonnull h,
+mstd_islistq_push_after (mstd_islistq_head *_Nonnull lst,
                          mstd_islistq_node *_Nonnull pos,
                          mstd_islistq_node *_Nonnull n)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
     MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
     MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
-    const mstd_islistq_node node_pos = *pos;
-    if (mstd_islist_is_back (node_pos))
+    if (mstd_islistq_is_back (pos))
         {
-            mstd_islistq_push_back (h, n);
-            return;
+            mstd_islistq_push_back (lst, n);
+        }
+    else
+        {
+            n->next = mstd_islistq_next (pos);
+            pos->next = n;
         }
 
-    n->next = mstd_islistq_next (node_pos);
-    pos->next = n;
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 }
 
 MSTD_API mstd_islistq_node *
-mstd_islistq_pop_after (mstd_islistq_head *_Nonnull h,
+mstd_islistq_pop_after (mstd_islistq_head *_Nonnull lst,
                         mstd_islistq_node *_Nonnull pos)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
+    MSTD_ASSERT (mstd_islistq_is_back (pos) == 0);
+
+    mstd_islistq_node *pop = mstd_islistq_next (pos);
+    MSTD_ASSERT (mstd_islistq_node_check (pop) == 0);
+
+    pos->next = mstd_islistq_next (pop);
+    if (mstd_islistq_is_back (pop))
+        {
+            lst->end = &(pos->next);
+        }
+
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
     MSTD_ASSERT (mstd_islistq_node_check (pos) == 0);
 
-    const mstd_islistq_node node_pos = *pos;
-    mstd_islistq_node *pop = mstd_islistq_next (node_pos);
-    pos->next = mstd_islistq_next (*pop);
-    if (mstd_islist_is_back (node_pos))
-        {
-            h->end = &(pos->next);
-        }
     return pop;
 }
 
@@ -217,61 +301,66 @@ mstd_islistq_concat (mstd_islistq_head *_Nonnull l,
     MSTD_ASSERT (mstd_islistq_head_check (l) == 0);
     MSTD_ASSERT (mstd_islistq_head_check (r) == 0);
 
-    const mstd_islistq_head head_r = *r;
-    if (mstd_islistq_is_empty (head_r))
+    if (mstd_islistq_is_empty (r))
         {
             return;
         }
 
-    *(l->end) = mstd_islistq_front (head_r);
+    *(l->end) = mstd_islistq_front (r);
     l->end = r->end;
 
     mstd_islistq_init (r);
+
+    MSTD_ASSERT (mstd_islistq_head_check (l) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (r) == 0);
 }
 
 MSTD_API _Bool
-mstd_islistq_is_empty (mstd_islistq_head h)
+mstd_islistq_is_empty (const mstd_islistq_head *_Nonnull lst)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (&h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
 
-    return h.front == NULL;
+    // NOTE: Do not use mstd_islistq_front here;
+    // It results in an error for the empty lists;
+    return lst->front == NULL;
 }
 
 MSTD_API _Bool
-mstd_islist_is_back (mstd_islistq_node n)
+mstd_islistq_is_back (const mstd_islistq_node *_Nonnull n)
 {
-    MSTD_ASSERT (mstd_islistq_node_check (&n) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
-    return n.next == NULL;
+    return n->next == NULL;
 }
 
 MSTD_API mstd_islistq_node *
-mstd_islistq_front (mstd_islistq_head h)
+mstd_islistq_front (const mstd_islistq_head *_Nonnull lst)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (&h) == 0);
-    MSTD_ASSERT (mstd_islistq_is_empty (h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_is_empty (lst) == 0);
 
-    return h.front;
+    return lst->front;
 }
 
 MSTD_API mstd_islistq_node *
-mstd_islistq_back (mstd_islistq_head h)
+mstd_islistq_back (const mstd_islistq_head *_Nonnull lst)
 {
-    MSTD_ASSERT (mstd_islistq_head_check (&h) == 0);
+    MSTD_ASSERT (mstd_islistq_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_islistq_is_empty (lst) == 0);
 
     _Static_assert (
         offsetof (mstd_islistq_node, next) == 0,
         "This cast only works if the 'next' field is the first field");
 
-    return (mstd_islistq_node *)(h.end);
+    return (mstd_islistq_node *)(lst->end);
 }
 
 MSTD_API mstd_islistq_node *
-mstd_islistq_next (mstd_islistq_node n)
+mstd_islistq_next (const mstd_islistq_node *_Nonnull n)
 {
-    MSTD_ASSERT (mstd_islistq_node_check (&n) == 0);
+    MSTD_ASSERT (mstd_islistq_node_check (n) == 0);
 
-    return n.next;
+    return n->next;
 }
 
 #undef MSTD_API

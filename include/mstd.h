@@ -9,6 +9,7 @@
 #include "mstd_bits.h"
 #include "mstd_ilist.h"
 #include "mstd_islist.h"
+#include "mstd_islistq.h"
 #include "mstd_macro.h"
 #include "mstd_span.h"
 #include "mstd_strview.h"
@@ -40,6 +41,10 @@
 #define MSTD_ISLIST_IMPL
 #include "mstd_islist.h"
 #undef MSTD_ISLIST_IMPL
+
+#define MSTD_ISLISTQ_IMPL
+#include "mstd_islistq.h"
+#undef MSTD_ISLISTQ_IMPL
 
 #include "mstd_macro.h"
 

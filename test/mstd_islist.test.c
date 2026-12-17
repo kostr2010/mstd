@@ -29,7 +29,7 @@ struct Node
 };
 typedef struct Node Node;
 
-MSTD_TEST (mstd_islist_simple)
+MSTD_TEST (test_mstd_islist_simple)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -157,7 +157,7 @@ MSTD_TEST (mstd_islist_simple)
     }
 }
 
-MSTD_TEST_SUITE (tests, mstd_islist_simple);
+MSTD_TEST_SUITE (tests, test_mstd_islist_simple);
 
 int
 main (void)

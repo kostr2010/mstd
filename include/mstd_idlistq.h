@@ -29,6 +29,56 @@
 // https://www.kernel.org/doc/html/latest/core-api/list.html
 // https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/singly-and-doubly-linked-lists
 
+// mstd_i(ntrusive)d(oubly-linked)listq(ueue)
+// Doubly-linked list; With back-reference;
+// Based on the:
+// - https://man7.org/linux/man-pages/man3/tailq.3.html
+// - https://github.com/freebsd/freebsd-src/blob/main/sys/sys/queue.h
+// Disadvantages:
+// - Additional conditional expressions on push_front, push_after etc.
+// - Empty idlistq IS NOT COPYABLE due to pointer to the end
+// Advantages:
+// - O(1) push_back, back, concat etc.
+// Use when:
+// FIXME:
+
+// TODO: unify with the other lists the signature of the non-modifying API
+// either we should receive const pointer or value. but for *q lists we can not
+// just copy in the most common case -- empty list, it will not pass the header
+// check
+
+struct mstd_idlistq_node;
+typedef struct mstd_idlistq_node mstd_idlistq_node;
+struct mstd_idlistq_node
+{
+    mstd_idlistq_node *prev;
+    mstd_idlistq_node *next;
+};
+
+struct mstd_idlistq_head
+{
+    mstd_idlistq_node *front;
+    mstd_idlistq_node **end;
+};
+typedef struct mstd_idlistq_head mstd_idlistq_head;
+
+/**
+ * @brief Cast pointer to the list node to it's wrapping struct;
+ * `node_ptr` is the pointer to the list node;
+ * `T` is the type of the struct that wraps the list node;
+ * `prop` is the name of the field of the list node in the wrapping struct;
+ */
+#define mstd_idlistq_node_deref(node_ptr, T, prop)                            \
+    ((T *)((void *)((char *)node_ptr - offsetof (T, prop))))
+#define mstd_idlistq_node_deref_const(node_ptr, T, prop)                      \
+    ((const T *)((const void *)((const char *)node_ptr - offsetof (T, prop))))
+
+/**
+ * @brief Initialize empty list at adress `lst`;
+ * Overrides any data previously held by `lst`;
+ */
+MSTD_API void mstd_idlistq_init (mstd_idlistq_head *_Nonnull lst);
+
 #undef MSTD_API
 
 #endif // MSTD_IDLISTQ_H_INCLUDE_GUARD

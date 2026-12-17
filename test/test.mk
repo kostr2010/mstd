@@ -18,6 +18,7 @@ test_all: run_mstd_arr_test
 test_all: run_mstd_bits_test
 test_all: run_mstd_ilist_test
 test_all: run_mstd_islist_test
+test_all: run_mstd_islistq_test
 test_all: run_mstd_span_test
 test_all: run_mstd_strview_test
 test_all: run_mstd_view_test
