@@ -11,6 +11,7 @@ $(OUTDIR)/%_test: $(OUTDIR)/test/%.test.o
 	$(CC) $(CFLAGS) -o $@ $<
 
 run_%_test : $(OUTDIR)/%_test
+	$(info )
 	$<
 
 test_all: run_mstd_algo_test

@@ -21,7 +21,7 @@ pretest (mstd_test test, void *env, mstd_test_params params)
     MSTD_MACRO_UNUSED_VAR (params);
 
     gettimeofday (&(((TestEnv *)env)->tik), NULL);
-    printf ("%s start\n", test.name);
+    printf ("%s\n", test.name);
 }
 
 static void
