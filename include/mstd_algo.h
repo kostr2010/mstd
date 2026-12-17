@@ -146,12 +146,13 @@ MSTD_API void *mstd_algo_partition_param (
 MSTD_INTERNAL void
 mstd_algo_swap_bytewise (void *l, void *r, size_t data_size)
 {
+#define SCRATCH_SIZE 256
+
     MSTD_ASSERT (l != NULL);
     MSTD_ASSERT (r != NULL);
     MSTD_ASSERT (data_size != 0);
 
-#define SCRATCH_SIZE 256
-    // Fastpath fpr small data;
+    // Fastpath for small data;
     if (data_size <= SCRATCH_SIZE)
         {
             // scratch arena to quickly swap small enough values
@@ -159,19 +160,20 @@ mstd_algo_swap_bytewise (void *l, void *r, size_t data_size)
             memcpy (scratch, l, data_size);
             memcpy (l, r, data_size);
             memcpy (r, scratch, data_size);
-            return;
+        }
+    // Slowpath;
+    else
+        {
+            for (size_t i = 0; i < data_size; ++i)
+                {
+                    char *cl = (char *)l + i;
+                    char *cr = (char *)r + i;
+                    char tmp = *cl;
+                    *cl = *cr;
+                    *cr = tmp;
+                }
         }
 #undef SCRATCH_SIZE
-
-    // Slowpath;
-    for (size_t i = 0; i < data_size; ++i)
-        {
-            char *cl = (char *)l + i;
-            char *cr = (char *)r + i;
-            char tmp = *cl;
-            *cl = *cr;
-            *cr = tmp;
-        }
 }
 
 MSTD_INTERNAL
