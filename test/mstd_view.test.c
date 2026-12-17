@@ -8,10 +8,13 @@
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
+#undef MSTD_TEST_IMPL
 
 #define MSTD_VIEW_IMPL
 #define MSTD_MAKE_STATIC
 #include "include/mstd_view.h"
+#undef MSTD_MAKE_STATIC
+#undef MSTD_VIEW_IMPL
 
 MSTD_TEST (test_mstd_view_basic)
 {

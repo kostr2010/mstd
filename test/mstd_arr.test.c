@@ -8,10 +8,13 @@
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
+#undef MSTD_TEST_IMPL
 
 #define MSTD_ARR_IMPL
 #define MSTD_MAKE_STATIC
 #include "include/mstd_arr.h"
+#undef MSTD_MAKE_STATIC
+#undef MSTD_ARR_IMPL
 
 MSTD_TEST (test_mstd_arr_empty)
 {

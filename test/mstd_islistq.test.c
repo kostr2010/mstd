@@ -9,10 +9,13 @@
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
+#undef MSTD_TEST_IMPL
 
 #define MSTD_ISLISTQ_IMPL
 #define MSTD_MAKE_STATIC
 #include "include/mstd_islistq.h"
+#undef MSTD_MAKE_STATIC
+#undef MSTD_ISLISTQ_IMPL
 
 enum
 {

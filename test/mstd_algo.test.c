@@ -8,10 +8,13 @@
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
+#undef MSTD_TEST_IMPL
 
 #define MSTD_ALGO_IMPL
 #define MSTD_MAKE_STATIC
 #include "include/mstd_algo.h"
+#undef MSTD_MAKE_STATIC
+#undef MSTD_ALGO_IMPL
 
 static int
 int_cmp (const void *l, const void *r)

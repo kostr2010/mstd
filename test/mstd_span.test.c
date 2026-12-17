@@ -9,10 +9,13 @@
 
 #define MSTD_TEST_IMPL
 #include "include/mstd_test.h"
+#undef MSTD_TEST_IMPL
 
 #define MSTD_SPAN_IMPL
 #define MSTD_MAKE_STATIC
 #include "include/mstd_span.h"
+#undef MSTD_MAKE_STATIC
+#undef MSTD_SPAN_IMPL
 
 MSTD_TEST (test_mstd_span_basic)
 {

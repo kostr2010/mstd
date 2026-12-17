@@ -8,3 +8,4 @@
 - [ ] mstd\_\*\_cmp
 - [ ] bitflag lib
 - [ ] dijkstra / bfs / dfs algos
+- [ ] Should API for lists accept const ptr to the node or node value; left value for now, but use cases should correct it;
