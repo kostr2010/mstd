@@ -61,7 +61,6 @@ MSTD_TEST (test_mstd_islistq_simple)
                 MSTD_TEST_ASSERT_FALSE (mstd_islistq_is_empty (&lst));
                 MSTD_TEST_ASSERT_EQ (mstd_islistq_front (&lst), node);
                 MSTD_TEST_ASSERT_EQ (mstd_islistq_back (&lst), node);
-                MSTD_TEST_ASSERT_TRUE (mstd_islistq_is_back (node));
                 mstd_islistq_node *pop = mstd_islistq_pop_front (&lst);
                 MSTD_TEST_ASSERT_EQ (pop, node);
                 size_t expected
@@ -80,8 +79,6 @@ MSTD_TEST (test_mstd_islistq_simple)
                 MSTD_TEST_ASSERT_EQ (mstd_islistq_front (&lst), node);
                 MSTD_TEST_ASSERT_EQ (mstd_islistq_back (&lst),
                                      &((arena + 0)->link));
-                MSTD_TEST_ASSERT_TRUE (
-                    mstd_islistq_is_back (&((arena + 0)->link)));
             }
 
         for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
@@ -124,7 +121,7 @@ MSTD_TEST (test_mstd_islistq_simple)
             {
                 mstd_islistq_node *n = mstd_islistq_front (&lst);
                 mstd_islistq_node *pop = NULL;
-                if (!mstd_islistq_is_back (n))
+                if (mstd_islistq_back (&lst) != n)
                     {
                         mstd_islistq_node *next = mstd_islistq_next (n);
                         pop = mstd_islistq_pop_after (&lst, n);
@@ -146,8 +143,8 @@ MSTD_TEST (test_mstd_islistq_simple)
                 mstd_islistq_push_front (&lst, node);
                 MSTD_TEST_ASSERT_FALSE (mstd_islistq_is_empty (&lst));
                 MSTD_TEST_ASSERT_EQ (mstd_islistq_front (&lst), node);
-                MSTD_TEST_ASSERT_TRUE (
-                    mstd_islistq_is_back (&((arena + 0)->link)));
+                MSTD_TEST_ASSERT_EQ (mstd_islistq_back (&lst),
+                                     &((arena + 0)->link));
             }
 
         size_t i = 0;

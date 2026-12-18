@@ -46,8 +46,7 @@ MSTD_TEST (test_mstd_islist_simple)
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
 
-        mstd_islist_head lst = { 0 };
-        mstd_islist_init (&lst);
+        mstd_islist_head lst = mstd_islist_new ();
 
         MSTD_TEST_ASSERT_TRUE (mstd_islist_is_empty (lst));
 
@@ -110,7 +109,7 @@ MSTD_TEST (test_mstd_islist_simple)
                     {
                         mstd_islist_push_after (mstd_islist_front (lst), node);
                         MSTD_TEST_ASSERT_EQ (
-                            mstd_islist_next (*mstd_islist_front (lst)), node);
+                            mstd_islist_next (mstd_islist_front (lst)), node);
                     }
                 MSTD_TEST_ASSERT_FALSE (mstd_islist_is_empty (lst));
             }
@@ -121,7 +120,7 @@ MSTD_TEST (test_mstd_islist_simple)
                 mstd_islist_node *pop = NULL;
                 if (!mstd_islist_is_back (*n))
                     {
-                        mstd_islist_node *next = mstd_islist_next (*n);
+                        mstd_islist_node *next = mstd_islist_next (n);
                         pop = mstd_islist_pop_after (n);
                         MSTD_TEST_ASSERT_EQ (next, pop);
                     }
@@ -147,7 +146,7 @@ MSTD_TEST (test_mstd_islist_simple)
 
         size_t i = 0;
         for (mstd_islist_node *n = mstd_islist_front (lst); n != NULL;
-             n = mstd_islist_next (*n))
+             n = mstd_islist_next (n))
             {
                 size_t expected
                     = (mstd_islist_node_deref (n, Node, link))->payload;
