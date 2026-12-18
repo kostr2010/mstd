@@ -8,6 +8,7 @@
 #include "mstd_arr.h"
 #include "mstd_bits.h"
 #include "mstd_idlist.h"
+#include "mstd_idlistq.h"
 #include "mstd_ilist.h"
 #include "mstd_islist.h"
 #include "mstd_islistq.h"
@@ -38,6 +39,10 @@
 #define MSTD_IDLIST_IMPL
 #include "mstd_idlist.h"
 #undef MSTD_IDLIST_IMPL
+
+#define MSTD_IDLISTQ_IMPL
+#include "mstd_idlistq.h"
+#undef MSTD_IDLISTQ_IMPL
 
 #define MSTD_ILIST_IMPL
 #include "mstd_ilist.h"

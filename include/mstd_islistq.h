@@ -283,9 +283,11 @@ mstd_islistq_pop_after (mstd_islistq_head *_Nonnull lst,
     mstd_islistq_node *pop = mstd_islistq_next (pos);
     MSTD_ASSERT (mstd_islistq_node_check (pop) == 0);
 
-    pos->next = mstd_islistq_next (pop);
-    if (mstd_islistq_back (lst) == pop)
+    mstd_islistq_node *next = mstd_islistq_next (pop);
+    pos->next = next;
+    if (next == NULL)
         {
+            MSTD_ASSERT (mstd_islistq_back (lst) == pop);
             lst->end = &(pos->next);
         }
 

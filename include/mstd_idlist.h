@@ -17,18 +17,6 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
-// https://man.freebsd.org/cgi/man.cgi?query=queue&sektion=3
-// https://github.com/freebsd/freebsd-src/blob/main/share/man/man3/queue.3
-// https://github.com/freebsd/freebsd-src/blob/main/sys/sys/queue.h
-// https://man7.org/linux/man-pages/man3/circleq.3.html
-// https://man7.org/linux/man-pages/man3/tailq.3.html
-// https://man7.org/linux/man-pages/man3/list.3.html
-// https://man7.org/linux/man-pages/man3/stailq.3.html
-// https://man7.org/linux/man-pages/man7/queue.7.html
-// https://codebrowser.dev/glibc/glibc/misc/sys/queue.h.html
-// https://www.kernel.org/doc/html/latest/core-api/list.html
-// https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/singly-and-doubly-linked-lists
-
 // mstd_i(ntrusive)d(oubly-linked)list
 // Doubly-linked list; No back-reference;
 // Based on the:
@@ -222,13 +210,7 @@ mstd_idlist_pop_front (mstd_idlist_head *_Nonnull lst)
     mstd_idlist_node *pop = mstd_idlist_front (lst);
     MSTD_ASSERT (mstd_idlist_node_check (pop) == 0);
 
-    mstd_idlist_node *new_head = mstd_idlist_next (pop);
-    lst->front = new_head;
-    if (new_head != NULL)
-        {
-            MSTD_ASSERT (mstd_idlist_node_check (new_head) == 0);
-            new_head->prev = &(lst->front);
-        }
+    mstd_idlist_pop_node (pop);
 
     MSTD_ASSERT (mstd_idlist_head_check (lst) == 0);
 
@@ -242,11 +224,15 @@ mstd_idlist_push_after (mstd_idlist_node *_Nonnull pos,
     MSTD_ASSERT (mstd_idlist_node_check (pos) == 0);
     MSTD_ASSERT (n != NULL);
 
-    n->next = pos->next;
-    n->prev = &(pos->next);
+    mstd_idlist_node *next = mstd_idlist_next (pos);
+    if (next != NULL)
+        {
+            MSTD_ASSERT (mstd_idlist_node_check (next) == 0);
+            next->prev = &(n->next);
+        }
 
-    if (n->next != NULL)
-        n->next->prev = &(n->next);
+    n->next = next;
+    n->prev = &(pos->next);
 
     pos->next = n;
 
@@ -314,9 +300,10 @@ mstd_idlist_prev (const mstd_idlist_head *_Nonnull lst,
                   const mstd_idlist_node *_Nonnull n)
 {
     MSTD_ASSERT (mstd_idlist_head_check (lst) == 0);
+    MSTD_ASSERT (mstd_idlist_is_empty (lst) == 0);
     MSTD_ASSERT (mstd_idlist_node_check (n) == 0);
 
-    if (lst->front == n)
+    if (mstd_idlist_front (lst) == n)
         {
             return NULL;
         }
