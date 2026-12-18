@@ -25,4 +25,15 @@
 
 #define MSTD_MACRO_ARR_LEN(arr) (sizeof ((arr)) / sizeof ((arr)[0]))
 
+#define MSTD_MACRO_CAST_FIELD_PTR_TO_STRUCT_PTR(field_ptr, struct_t,          \
+                                                field_name)                   \
+    ((struct_t) *)((void *)((char *)(field_ptr)                               \
+                            - offsetof ((struct_t), (field_name))))
+
+#define MSTD_MACRO_CAST_CONST_FIELD_PTR_TO_CONST_STRUCT_PTR(                  \
+    field_ptr, struct_t, field_name)                                          \
+    (const (struct_t) *)((                                                    \
+        const void *)((const char *)(field_ptr)                               \
+                      - offsetof ((struct_t), (field_name))))
+
 #endif
