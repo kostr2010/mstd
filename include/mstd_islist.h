@@ -229,14 +229,6 @@ mstd_islist_is_empty (mstd_islist_head lst)
     return lst.front == NULL;
 }
 
-MSTD_API _Bool
-mstd_islist_is_back (mstd_islist_node n)
-{
-    MSTD_ASSERT (mstd_islist_node_check (&n) == 0);
-
-    return n.next == NULL;
-}
-
 MSTD_API mstd_islist_node *
 mstd_islist_front (mstd_islist_head _Nonnull lst)
 {

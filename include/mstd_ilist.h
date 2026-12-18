@@ -17,7 +17,7 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
-// Intrusive doubly-linked list implementation;
+// Intrusive doubly-linked circular list implementation;
 // Memory: O(N)
 // Access: O(N);
 // Insert / Erase: O(1);

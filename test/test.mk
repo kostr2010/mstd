@@ -17,6 +17,7 @@ run_%_test : $(OUTDIR)/%_test
 test_all: run_mstd_algo_test
 test_all: run_mstd_arr_test
 test_all: run_mstd_bits_test
+test_all: run_mstd_idlist_test
 test_all: run_mstd_ilist_test
 test_all: run_mstd_islist_test
 test_all: run_mstd_islistq_test
