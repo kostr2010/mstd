@@ -40,6 +40,49 @@ MSTD_TEST (test_mstd_islist_new)
     }
 }
 
+MSTD_TEST (test_mstd_islist_node_deref)
+{
+    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
+
+    Node *arena = NULL;
+    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
+    MSTD_MACRO_SCOPE (arena
+                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
+                      alloc.free (arena, NULL, arena_bytes_count))
+    {
+        MSTD_TEST_ASSERT_NONNULL (arena);
+
+        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
+            {
+                arena[i] = (Node){ .payload = i, .link = { 0 } };
+            }
+
+        {
+            for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
+                {
+                    mstd_islist_node *node = &(arena[i].link);
+                    MSTD_TEST_ASSERT_EQ (&(arena[i]), mstd_islist_node_deref (
+                                                          node, Node, link));
+                    MSTD_TEST_ASSERT_EQ (
+                        i, mstd_islist_node_deref (node, Node, link)->payload);
+                }
+        }
+
+        {
+            for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
+                {
+                    mstd_islist_node *node = &(arena[i].link);
+                    MSTD_TEST_ASSERT_EQ (
+                        &(arena[i]),
+                        mstd_islist_node_deref_const (node, Node, link));
+                    MSTD_TEST_ASSERT_EQ (
+                        i, mstd_islist_node_deref_const (node, Node, link)
+                               ->payload);
+                }
+        }
+    }
+}
+
 MSTD_TEST (test_mstd_islist_push_front)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
@@ -610,11 +653,11 @@ MSTD_TEST (test_mstd_islist_misc)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_islist_new, test_mstd_islist_push_front,
-                 test_mstd_islist_pop_front, test_mstd_islist_push_after,
-                 test_mstd_islist_pop_after, test_mstd_islist_is_empty,
-                 test_mstd_islist_front, test_mstd_islist_next,
-                 test_mstd_islist_misc);
+MSTD_TEST_SUITE (tests, test_mstd_islist_new, test_mstd_islist_node_deref,
+                 test_mstd_islist_push_front, test_mstd_islist_pop_front,
+                 test_mstd_islist_push_after, test_mstd_islist_pop_after,
+                 test_mstd_islist_is_empty, test_mstd_islist_front,
+                 test_mstd_islist_next, test_mstd_islist_misc);
 
 int
 main (void)
