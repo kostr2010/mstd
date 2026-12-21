@@ -365,7 +365,6 @@ mstd_idlistq_pop_node (mstd_idlistq_head *_Nonnull lst,
 
     mstd_idlistq_node *next = mstd_idlistq_next (n);
 
-    *(n->prev) = next;
     if (next == NULL)
         {
             MSTD_ASSERT (mstd_idlistq_back (lst) == n);
@@ -375,6 +374,7 @@ mstd_idlistq_pop_node (mstd_idlistq_head *_Nonnull lst,
         {
             next->prev = n->prev;
         }
+    *(n->prev) = next;
 
     MSTD_ASSERT (mstd_idlistq_head_check (lst) == 0);
 }
