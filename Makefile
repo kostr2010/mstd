@@ -6,17 +6,19 @@ endif
 # Warn about unset variables
 MAKEFLAGS += --warn-undefined-variables
 
-# Load build config and read all build values from it
+# Keep intermediate files
+.SECONDARY:
+
+# Load build config and read all build values from it before including build.mk
 BUILD_CONFIG = $(CURDIR)/build.config
 ifneq (,$(wildcard $(BUILD_CONFIG)))
 $(info Found build.config)
 include $(BUILD_CONFIG)
 endif
 
-# Keep intermediate files
-.SECONDARY:
+include $(CURDIR)/cbuild/build.mk
 
-include $(CURDIR)/build/build.mk
+CFLAGS += -I $(CURDIR)
 
 include $(CURDIR)/test/test.mk
 
