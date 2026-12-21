@@ -14,14 +14,6 @@ run_%_test : $(OUTDIR)/%_test
 	$(info )
 	$<
 
-test_all: run_mstd_algo_test
-test_all: run_mstd_arr_test
-test_all: run_mstd_bits_test
-test_all: run_mstd_idlist_test
-test_all: run_mstd_idlistq_test
-test_all: run_mstd_ilist_test
-test_all: run_mstd_islist_test
-test_all: run_mstd_islistq_test
-test_all: run_mstd_span_test
-test_all: run_mstd_strview_test
-test_all: run_mstd_view_test
+TEST_TARGETS=$(TEST_FILES:$(CURDIR)/test/%.test.c=run_%_test)
+
+test_all: $(TEST_TARGETS)
