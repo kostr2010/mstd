@@ -18,28 +18,28 @@
 
 struct test_case_u8
 {
-    uint_fast8_t v;
+    uint8_t v;
     _Bool e[CHAR_BIT * 1U];
 };
 typedef struct test_case_u8 test_case_u8;
 
 struct test_case_u16
 {
-    uint_fast16_t v;
+    uint16_t v;
     _Bool e[CHAR_BIT * 2U];
 };
 typedef struct test_case_u16 test_case_u16;
 
 struct test_case_u32
 {
-    uint_fast32_t v;
+    uint32_t v;
     _Bool e[CHAR_BIT * 4U];
 };
 typedef struct test_case_u32 test_case_u32;
 
 struct test_case_u64
 {
-    uint_fast64_t v;
+    uint64_t v;
     _Bool e[CHAR_BIT * 8U];
 };
 typedef struct test_case_u64 test_case_u64;
@@ -184,7 +184,7 @@ test_mstd_bits_set_same_bit_u64 (test_case_u64 t)
 static void
 test_mstd_bits_set_bit_u8 (test_case_u8 t)
 {
-    uint_fast8_t res = t.v;
+    uint8_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_set_u8 (res, i, !t.e[i]);
@@ -197,7 +197,7 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_set_u16 (res, i, !t.e[i]);
+            res = (uint8_t)mstd_bits_set_u16 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -207,7 +207,7 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_set_u32 (res, i, !t.e[i]);
+            res = (uint8_t)mstd_bits_set_u32 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -217,7 +217,7 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_set_u64 (res, i, !t.e[i]);
+            res = (uint8_t)mstd_bits_set_u64 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -229,7 +229,7 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
 static void
 test_mstd_bits_set_bit_u16 (test_case_u16 t)
 {
-    uint_fast16_t res = t.v;
+    uint16_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_set_u16 (res, i, !t.e[i]);
@@ -242,7 +242,7 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast16_t)mstd_bits_set_u32 (res, i, !t.e[i]);
+            res = (uint16_t)mstd_bits_set_u32 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -252,7 +252,7 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast16_t)mstd_bits_set_u64 (res, i, !t.e[i]);
+            res = (uint16_t)mstd_bits_set_u64 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -264,7 +264,7 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
 static void
 test_mstd_bits_set_bit_u32 (test_case_u32 t)
 {
-    uint_fast32_t res = t.v;
+    uint32_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_set_u32 (res, i, !t.e[i]);
@@ -277,7 +277,7 @@ test_mstd_bits_set_bit_u32 (test_case_u32 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast32_t)mstd_bits_set_u64 (res, i, !t.e[i]);
+            res = (uint32_t)mstd_bits_set_u64 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -289,7 +289,7 @@ test_mstd_bits_set_bit_u32 (test_case_u32 t)
 static void
 test_mstd_bits_set_bit_u64 (test_case_u64 t)
 {
-    uint_fast64_t res = t.v;
+    uint64_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_set_u64 (res, i, !t.e[i]);
@@ -304,7 +304,7 @@ test_mstd_bits_set_bit_u64 (test_case_u64 t)
 static void
 test_mstd_bits_toggle_bit_u8 (test_case_u8 t)
 {
-    uint_fast8_t res = t.v;
+    uint8_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_toggle_u8 (res, i);
@@ -317,7 +317,7 @@ test_mstd_bits_toggle_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_toggle_u16 (res, i);
+            res = (uint8_t)mstd_bits_toggle_u16 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -327,7 +327,7 @@ test_mstd_bits_toggle_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_toggle_u32 (res, i);
+            res = (uint8_t)mstd_bits_toggle_u32 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -337,7 +337,7 @@ test_mstd_bits_toggle_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast8_t)mstd_bits_toggle_u64 (res, i);
+            res = (uint8_t)mstd_bits_toggle_u64 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -349,7 +349,7 @@ test_mstd_bits_toggle_bit_u8 (test_case_u8 t)
 static void
 test_mstd_bits_toggle_bit_u16 (test_case_u16 t)
 {
-    uint_fast16_t res = t.v;
+    uint16_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_toggle_u16 (res, i);
@@ -362,7 +362,7 @@ test_mstd_bits_toggle_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast16_t)mstd_bits_toggle_u32 (res, i);
+            res = (uint16_t)mstd_bits_toggle_u32 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -372,7 +372,7 @@ test_mstd_bits_toggle_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast16_t)mstd_bits_toggle_u64 (res, i);
+            res = (uint16_t)mstd_bits_toggle_u64 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -384,7 +384,7 @@ test_mstd_bits_toggle_bit_u16 (test_case_u16 t)
 static void
 test_mstd_bits_toggle_bit_u32 (test_case_u32 t)
 {
-    uint_fast32_t res = t.v;
+    uint32_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_toggle_u32 (res, i);
@@ -397,7 +397,7 @@ test_mstd_bits_toggle_bit_u32 (test_case_u32 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint_fast32_t)mstd_bits_toggle_u64 (res, i);
+            res = (uint32_t)mstd_bits_toggle_u64 (res, i);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -409,7 +409,7 @@ test_mstd_bits_toggle_bit_u32 (test_case_u32 t)
 static void
 test_mstd_bits_toggle_bit_u64 (test_case_u64 t)
 {
-    uint_fast64_t res = t.v;
+    uint64_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
             res = mstd_bits_toggle_u64 (res, i);
