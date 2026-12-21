@@ -265,6 +265,7 @@ MSTD_TEST (test_mstd_idlist_push_after)
 
             MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
             MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_prev (&lst, node2));
             MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node2));
         }
 
@@ -281,7 +282,9 @@ MSTD_TEST (test_mstd_idlist_push_after)
 
             MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
             MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_prev (&lst, node3));
             MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_next (node3));
+            MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_prev (&lst, node2));
             MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node2));
         }
 
@@ -298,7 +301,9 @@ MSTD_TEST (test_mstd_idlist_push_after)
 
             MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
             MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_prev (&lst, node2));
             MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_next (node2));
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_prev (&lst, node3));
             MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node3));
         }
 
@@ -318,6 +323,8 @@ MSTD_TEST (test_mstd_idlist_push_after)
                             MSTD_TEST_ASSERT_NONNULL (back);
                             mstd_idlist_push_after (back, cur);
                             MSTD_TEST_ASSERT_EQ (cur, mstd_idlist_next (back));
+                            MSTD_TEST_ASSERT_EQ (back,
+                                                 mstd_idlist_prev (&lst, cur));
                             MSTD_TEST_ASSERT_NULL (mstd_idlist_next (cur));
                         }
                     back = cur;
@@ -341,14 +348,23 @@ MSTD_TEST (test_mstd_idlist_push_after)
                             mstd_idlist_push_after (front, cur);
                             MSTD_TEST_ASSERT_EQ (cur,
                                                  mstd_idlist_next (front));
+                            MSTD_TEST_ASSERT_EQ (front,
+                                                 mstd_idlist_prev (&lst, cur));
+                            MSTD_TEST_ASSERT_EQ (front,
+                                                 mstd_idlist_prev (&lst, cur));
                             MSTD_TEST_ASSERT_EQ (n, mstd_idlist_next (cur));
+                            if (n != NULL)
+                                {
+                                    MSTD_TEST_ASSERT_EQ (
+                                        cur, mstd_idlist_prev (&lst, n));
+                                }
                         }
                 }
         }
     }
 }
 
-MSTD_TEST (test_mstd_idlist_)
+MSTD_TEST (test_mstd_idlist_pop_node)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -364,10 +380,126 @@ MSTD_TEST (test_mstd_idlist_)
             {
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+
+            mstd_idlist_push_front (&lst, node1);
+
+            mstd_idlist_pop_node (node1);
+
+            MSTD_TEST_ASSERT_TRUE (mstd_idlist_is_empty (&lst));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_node *node2 = &(arena[1].link);
+
+            mstd_idlist_push_front (&lst, node1);
+            mstd_idlist_push_after (node1, node2);
+
+            mstd_idlist_pop_node (node1);
+
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node2));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node2));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_node *node2 = &(arena[1].link);
+
+            mstd_idlist_push_front (&lst, node1);
+            mstd_idlist_push_after (node1, node2);
+
+            mstd_idlist_pop_node (node2);
+
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node1));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_node *node3 = &(arena[2].link);
+
+            mstd_idlist_push_front (&lst, node1);
+            mstd_idlist_push_after (node1, node2);
+            mstd_idlist_push_after (node2, node3);
+
+            mstd_idlist_pop_node (node1);
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_next (node2));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node2));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node3));
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_prev (&lst, node3));
+
+            mstd_idlist_pop_node (node3);
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node2));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node2));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_node *node3 = &(arena[2].link);
+
+            mstd_idlist_push_front (&lst, node1);
+            mstd_idlist_push_after (node1, node2);
+            mstd_idlist_push_after (node2, node3);
+
+            mstd_idlist_pop_node (node2);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node3));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_prev (&lst, node3));
+
+            mstd_idlist_pop_node (node1);
+            MSTD_TEST_ASSERT_EQ (node3, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node3));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node3));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_node *node3 = &(arena[2].link);
+
+            mstd_idlist_push_front (&lst, node1);
+            mstd_idlist_push_after (node1, node2);
+            mstd_idlist_push_after (node2, node3);
+
+            mstd_idlist_pop_node (node3);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node2));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_prev (&lst, node2));
+
+            mstd_idlist_pop_node (node2);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_next (node1));
+            MSTD_TEST_ASSERT_NULL (mstd_idlist_prev (&lst, node1));
+        }
     }
 }
 
-MSTD_TEST (test_mstd_idlist_)
+MSTD_TEST (test_mstd_idlist_is_empty)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -383,10 +515,26 @@ MSTD_TEST (test_mstd_idlist_)
             {
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+            MSTD_TEST_ASSERT_TRUE (mstd_idlist_is_empty (&lst));
+        }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_push_front (&lst, node1);
+            MSTD_TEST_ASSERT_FALSE (mstd_idlist_is_empty (&lst));
+
+            (void)mstd_idlist_pop_front (&lst);
+            MSTD_TEST_ASSERT_TRUE (mstd_idlist_is_empty (&lst));
+        }
     }
 }
 
-MSTD_TEST (test_mstd_idlist_)
+MSTD_TEST (test_mstd_idlist_front)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -402,10 +550,27 @@ MSTD_TEST (test_mstd_idlist_)
             {
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_push_front (&lst, node1);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_push_front (&lst, node2);
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+
+            (void)mstd_idlist_pop_front (&lst);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            (void)mstd_idlist_pop_front (&lst);
+            MSTD_TEST_ASSERT_TRUE (mstd_idlist_is_empty (&lst));
+        }
     }
 }
 
-MSTD_TEST (test_mstd_idlist_)
+MSTD_TEST (test_mstd_idlist_next)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -421,10 +586,25 @@ MSTD_TEST (test_mstd_idlist_)
             {
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
+
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
+
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_push_front (&lst, node1);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (
+                mstd_idlist_next (mstd_idlist_front (&lst)));
+
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_push_front (&lst, node2);
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_next (node2));
+        }
     }
 }
 
-MSTD_TEST (test_mstd_idlist_)
+MSTD_TEST (test_mstd_idlist_prev)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -440,215 +620,21 @@ MSTD_TEST (test_mstd_idlist_)
             {
                 arena[i] = (Node){ .payload = i, .link = { 0 } };
             }
-    }
-}
 
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
+        {
+            mstd_idlist_head lst = mstd_idlist_new ();
 
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
+            mstd_idlist_node *node1 = &(arena[0].link);
+            mstd_idlist_push_front (&lst, node1);
+            MSTD_TEST_ASSERT_EQ (node1, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_NULL (
+                mstd_idlist_prev (&lst, mstd_idlist_front (&lst)));
 
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
-    }
-}
-
-MSTD_TEST (test_mstd_idlist_)
-{
-    const mstd_alloc alloc = ((TestEnv *)env)->alloc;
-
-    Node *arena = NULL;
-    size_t arena_bytes_count = sizeof (Node) * ARENA_NODE_COUNT;
-    MSTD_MACRO_SCOPE (arena
-                      = alloc.alloc (NULL, _Alignof (Node), arena_bytes_count),
-                      alloc.free (arena, NULL, arena_bytes_count))
-    {
-        MSTD_TEST_ASSERT_NONNULL (arena);
-
-        for (size_t i = 0; i < ARENA_NODE_COUNT; ++i)
-            {
-                arena[i] = (Node){ .payload = i, .link = { 0 } };
-            }
+            mstd_idlist_node *node2 = &(arena[1].link);
+            mstd_idlist_push_front (&lst, node2);
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_front (&lst));
+            MSTD_TEST_ASSERT_EQ (node2, mstd_idlist_prev (&lst, node1));
+        }
     }
 }
 
@@ -779,7 +765,12 @@ MSTD_TEST (test_mstd_idlist_misc)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_idlist_misc);
+MSTD_TEST_SUITE (tests, test_mstd_idlist_new, test_mstd_idlist_deref,
+                 test_mstd_idlist_push_front, test_mstd_idlist_pop_front,
+                 test_mstd_idlist_push_after, test_mstd_idlist_pop_node,
+                 test_mstd_idlist_is_empty, test_mstd_idlist_front,
+                 test_mstd_idlist_next, test_mstd_idlist_prev,
+                 test_mstd_idlist_misc);
 
 int
 main (void)
