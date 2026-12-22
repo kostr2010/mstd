@@ -16,6 +16,8 @@ $(info Found build.config)
 include $(BUILD_CONFIG)
 endif
 
+C_STANDARD=c11
+
 include $(CURDIR)/cbuild/build.mk
 
 CFLAGS += -I $(CURDIR)
