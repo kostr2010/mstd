@@ -29,7 +29,7 @@ struct Node
 };
 typedef struct Node Node;
 
-MSTD_TEST (test_mstd_idlist_new)
+MSTD_TEST (test_mstd_idlist_new, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -40,7 +40,7 @@ MSTD_TEST (test_mstd_idlist_new)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_deref)
+MSTD_TEST (test_mstd_idlist_deref, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -83,7 +83,7 @@ MSTD_TEST (test_mstd_idlist_deref)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_push_front)
+MSTD_TEST (test_mstd_idlist_push_front, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -152,7 +152,7 @@ MSTD_TEST (test_mstd_idlist_push_front)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_pop_front)
+MSTD_TEST (test_mstd_idlist_pop_front, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -237,7 +237,7 @@ MSTD_TEST (test_mstd_idlist_pop_front)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_push_after)
+MSTD_TEST (test_mstd_idlist_push_after, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -364,7 +364,7 @@ MSTD_TEST (test_mstd_idlist_push_after)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_pop_node)
+MSTD_TEST (test_mstd_idlist_pop_node, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -499,7 +499,7 @@ MSTD_TEST (test_mstd_idlist_pop_node)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_is_empty)
+MSTD_TEST (test_mstd_idlist_is_empty, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -534,7 +534,7 @@ MSTD_TEST (test_mstd_idlist_is_empty)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_front)
+MSTD_TEST (test_mstd_idlist_front, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -570,7 +570,7 @@ MSTD_TEST (test_mstd_idlist_front)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_next)
+MSTD_TEST (test_mstd_idlist_next, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -604,7 +604,7 @@ MSTD_TEST (test_mstd_idlist_next)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_prev)
+MSTD_TEST (test_mstd_idlist_prev, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -638,7 +638,7 @@ MSTD_TEST (test_mstd_idlist_prev)
     }
 }
 
-MSTD_TEST (test_mstd_idlist_misc)
+MSTD_TEST (test_mstd_idlist_misc, test_init, test_fin)
 {
     const mstd_alloc alloc = ((TestEnv *)env)->alloc;
 
@@ -765,21 +765,19 @@ MSTD_TEST (test_mstd_idlist_misc)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_idlist_new, test_mstd_idlist_deref,
-                 test_mstd_idlist_push_front, test_mstd_idlist_pop_front,
-                 test_mstd_idlist_push_after, test_mstd_idlist_pop_node,
-                 test_mstd_idlist_is_empty, test_mstd_idlist_front,
-                 test_mstd_idlist_next, test_mstd_idlist_prev,
-                 test_mstd_idlist_misc);
+MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin, test_mstd_idlist_new,
+                 test_mstd_idlist_deref, test_mstd_idlist_push_front,
+                 test_mstd_idlist_pop_front, test_mstd_idlist_push_after,
+                 test_mstd_idlist_pop_node, test_mstd_idlist_is_empty,
+                 test_mstd_idlist_front, test_mstd_idlist_next,
+                 test_mstd_idlist_prev, test_mstd_idlist_misc);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
     tenv.alloc = stdlib_alloc_new ();
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
-                             posttest)
-        != 0)
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
         {
             return EXIT_FAILURE;
         }

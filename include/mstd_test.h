@@ -37,57 +37,73 @@ enum mstd_test_params
 };
 typedef enum mstd_test_params mstd_test_params;
 
+struct mstd_test;
+typedef struct mstd_test mstd_test;
+
+typedef void (*mstd_test_callback) (mstd_test test, void *_Nullable env);
+
 struct mstd_test
 {
+    mstd_test_callback init;
+    mstd_test_callback fin;
     const char *const name;
     mstd_test_body body;
 };
-typedef struct mstd_test mstd_test;
+
+struct mstd_test_suite;
+typedef struct mstd_test_suite mstd_test_suite;
+
+typedef void (*mstd_test_suite_callback) (mstd_test_suite test,
+                                          void *_Nullable env);
 
 struct mstd_test_suite
 {
+    mstd_test_suite_callback init;
+    mstd_test_suite_callback fin;
     const char *const name;
     const mstd_test *tests;
     size_t tests_count;
 };
-typedef struct mstd_test_suite mstd_test_suite;
-
-typedef void (*mstd_test_callback) (mstd_test test, void *_Nullable env,
-                                    mstd_test_params params);
 
 /**
- * @brief Declare test with name `test_name`;
- * Body of the test is expected to be provided by the user in block statement;
- * Name for the `env` parameter is `env`;
+ * @brief Declare test with name `n`;
+ * `i` is the `mstd_test_callback` test initialization callback;
+ * `f` is the `mstd_test_callback` test finalization callback;
+ * Body of the test is provided by the user in the following block statement;
+ * Body of the test receives environment parameter via `void* env` arg;
  */
-#define MSTD_TEST(test_name)                                                  \
-    static void test_name##__body (void *env);                                \
-    static const mstd_test test_name = {                                      \
-        .name = #test_name,                                                   \
-        .body = test_name##__body,                                            \
+#define MSTD_TEST(n, i, f)                                                    \
+    static void n##__body (void *env);                                        \
+    static const mstd_test n = {                                              \
+        .name = #n,                                                           \
+        .body = n##__body,                                                    \
+        .init = i,                                                            \
+        .fin = f,                                                             \
     };                                                                        \
-    static void test_name##__body (void *env)
+    static void n##__body (void *env)
 
 /**
- * @brief Declare test suite with name `suite_name`;
- * Tests that are included in suite are passed as `__VA_ARGS__`;
+ * @brief Declare test suite with name `n`;
+ * `i` is the `mstd_test_suite_callback` test suite initialization callback;
+ * `f` is the `mstd_test_suite_callback` test suite finalization callback;
+ * Test casess for the suite are passed via `__VA_ARGS__`;
  */
-#define MSTD_TEST_SUITE(suite_name, ...)                                      \
-    static const mstd_test suite_name##__tests[] = { __VA_ARGS__ };           \
-    static const mstd_test_suite suite_name = {                               \
-        .name = #suite_name,                                                  \
-        .tests = suite_name##__tests,                                         \
-        .tests_count = sizeof (suite_name##__tests) / sizeof (mstd_test),     \
+#define MSTD_TEST_SUITE(n, i, f, ...)                                         \
+    static const mstd_test n##__tests[] = { __VA_ARGS__ };                    \
+    static const mstd_test_suite n = {                                        \
+        .name = #n,                                                           \
+        .tests = n##__tests,                                                  \
+        .tests_count = sizeof (n##__tests) / sizeof (mstd_test),              \
+        .init = i,                                                            \
+        .fin = f,                                                             \
     }
 
 /**
  * @brief Run `test` with `env` as parameter;
  * Interpretation of the `env` parameter is purely user-dependent;
- * `params` is a logical OR of one or more `mstd_test_params` values;
  * @returns Non-zero in case of failure; Zero otherwise;
  */
-MSTD_API int mstd_test_run (mstd_test test, void *_Nullable env,
-                            mstd_test_params params);
+MSTD_API int mstd_test_run (mstd_test test, void *_Nullable env);
 
 /**
  * @brief Run `suite` with `env` as parameter;
@@ -96,9 +112,7 @@ MSTD_API int mstd_test_run (mstd_test test, void *_Nullable env,
  * @returns Non-zero in case of failure; Zero otherwise;
  */
 MSTD_API int mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
-                                  mstd_test_params params,
-                                  mstd_test_callback _Nullable pretest_cb,
-                                  mstd_test_callback _Nullable posttest_cb);
+                                  mstd_test_params params);
 
 #undef MSTD_API
 
@@ -149,41 +163,49 @@ mstd_test_suite_verify (mstd_test_suite suite)
 }
 
 MSTD_API int
-mstd_test_run (mstd_test test, void *_Nullable env, mstd_test_params params)
+mstd_test_run (mstd_test test, void *_Nullable env)
 {
     MSTD_ASSERT (mstd_test_verify (test) == 0);
 
-    (void)(params);
+    if (test.init)
+        {
+            test.init (test, env);
+        }
 
     // TODO: add proper test result handling
     test.body (env);
+
+    if (test.fin)
+        {
+            test.fin (test, env);
+        }
 
     return 0;
 }
 
 MSTD_API int
 mstd_test_suite_run (mstd_test_suite suite, void *_Nullable env,
-                     mstd_test_params params,
-                     mstd_test_callback _Nullable pretest_cb,
-                     mstd_test_callback _Nullable posttest_cb)
+                     mstd_test_params params)
 {
     MSTD_ASSERT (mstd_test_suite_verify (suite) == 0);
 
     (void)(params);
 
+    if (suite.init)
+        {
+            suite.init (suite, env);
+        }
+
     for (size_t i = 0; i < suite.tests_count; ++i)
         {
             mstd_test test = suite.tests[i];
-            if (pretest_cb)
-                {
-                    pretest_cb (test, env, params);
-                }
             // TODO: add proper test result handling
-            mstd_test_run (test, env, MSTD_TEST_PARAMS_NONE);
-            if (posttest_cb)
-                {
-                    posttest_cb (test, env, params);
-                }
+            mstd_test_run (test, env);
+        }
+
+    if (suite.fin)
+        {
+            suite.fin (suite, env);
         }
 
     return 0;

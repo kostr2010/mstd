@@ -16,7 +16,7 @@
 #undef MSTD_MAKE_STATIC
 #undef MSTD_STRVIEW_IMPL
 
-MSTD_TEST (test_mstd_strview_basic)
+MSTD_TEST (test_mstd_strview_basic, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -155,15 +155,14 @@ MSTD_TEST (test_mstd_strview_basic)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_strview_basic);
+MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin,
+                 test_mstd_strview_basic);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
-                             posttest)
-        != 0)
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
         {
             return EXIT_FAILURE;
         }

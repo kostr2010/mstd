@@ -64,7 +64,7 @@ check_partitioned_int_p1 (const void *begin, const void *end,
         }
 }
 
-MSTD_TEST (test_mstd_algo_qsort_empty)
+MSTD_TEST (test_mstd_algo_qsort_empty, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -78,7 +78,7 @@ MSTD_TEST (test_mstd_algo_qsort_empty)
     mstd_algo_qsort (in, in, sizeof (int), int_cmp);
 }
 
-MSTD_TEST (test_mstd_algo_qsort_trivial)
+MSTD_TEST (test_mstd_algo_qsort_trivial, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -97,7 +97,7 @@ MSTD_TEST (test_mstd_algo_qsort_trivial)
         }
 }
 
-MSTD_TEST (test_mstd_algo_qsort_sorted)
+MSTD_TEST (test_mstd_algo_qsort_sorted, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -150,7 +150,7 @@ MSTD_TEST (test_mstd_algo_qsort_sorted)
     }
 }
 
-MSTD_TEST (test_mstd_algo_qsort_reversed)
+MSTD_TEST (test_mstd_algo_qsort_reversed, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -203,7 +203,7 @@ MSTD_TEST (test_mstd_algo_qsort_reversed)
     }
 }
 
-MSTD_TEST (test_mstd_algo_qsort_repeated)
+MSTD_TEST (test_mstd_algo_qsort_repeated, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -272,7 +272,7 @@ MSTD_TEST (test_mstd_algo_qsort_repeated)
     }
 }
 
-MSTD_TEST (test_mstd_algo_lower_bound_empty)
+MSTD_TEST (test_mstd_algo_lower_bound_empty, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -288,7 +288,7 @@ MSTD_TEST (test_mstd_algo_lower_bound_empty)
     MSTD_TEST_ASSERT_EQ (res_const, in);
 }
 
-MSTD_TEST (test_mstd_algo_lower_bound_trivial)
+MSTD_TEST (test_mstd_algo_lower_bound_trivial, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -313,7 +313,7 @@ MSTD_TEST (test_mstd_algo_lower_bound_trivial)
     MSTD_TEST_ASSERT_EQ (res_const, in + count);
 }
 
-MSTD_TEST (test_mstd_algo_lower_bound)
+MSTD_TEST (test_mstd_algo_lower_bound, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -336,7 +336,7 @@ MSTD_TEST (test_mstd_algo_lower_bound)
         }
 }
 
-MSTD_TEST (test_mstd_algo_upper_bound_empty)
+MSTD_TEST (test_mstd_algo_upper_bound_empty, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -352,7 +352,7 @@ MSTD_TEST (test_mstd_algo_upper_bound_empty)
     MSTD_TEST_ASSERT_EQ (res_const, in);
 }
 
-MSTD_TEST (test_mstd_algo_upper_bound_trivial)
+MSTD_TEST (test_mstd_algo_upper_bound_trivial, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -387,7 +387,7 @@ MSTD_TEST (test_mstd_algo_upper_bound_trivial)
     MSTD_TEST_ASSERT_EQ (res_const, in);
 }
 
-MSTD_TEST (test_mstd_algo_upper_bound)
+MSTD_TEST (test_mstd_algo_upper_bound, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -410,7 +410,7 @@ MSTD_TEST (test_mstd_algo_upper_bound)
         }
 }
 
-MSTD_TEST (test_mstd_algo_partition_empty)
+MSTD_TEST (test_mstd_algo_partition_empty, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -433,7 +433,7 @@ MSTD_TEST (test_mstd_algo_partition_empty)
     }
 }
 
-MSTD_TEST (test_mstd_algo_partition_trivial)
+MSTD_TEST (test_mstd_algo_partition_trivial, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -510,7 +510,7 @@ MSTD_TEST (test_mstd_algo_partition_trivial)
     }
 }
 
-MSTD_TEST (test_mstd_algo_partition)
+MSTD_TEST (test_mstd_algo_partition, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -587,9 +587,10 @@ MSTD_TEST (test_mstd_algo_partition)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_algo_qsort_empty,
-                 test_mstd_algo_qsort_trivial, test_mstd_algo_qsort_sorted,
-                 test_mstd_algo_qsort_reversed, test_mstd_algo_qsort_repeated,
+MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin,
+                 test_mstd_algo_qsort_empty, test_mstd_algo_qsort_trivial,
+                 test_mstd_algo_qsort_sorted, test_mstd_algo_qsort_reversed,
+                 test_mstd_algo_qsort_repeated,
                  test_mstd_algo_lower_bound_empty,
                  test_mstd_algo_lower_bound_trivial,
                  test_mstd_algo_lower_bound, test_mstd_algo_upper_bound_empty,
@@ -601,9 +602,7 @@ int
 main (void)
 {
     TestEnv tenv = { 0 };
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
-                             posttest)
-        != 0)
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
         {
             return EXIT_FAILURE;
         }

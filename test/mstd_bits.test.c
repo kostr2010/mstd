@@ -421,7 +421,7 @@ test_mstd_bits_toggle_bit_u64 (test_case_u64 t)
         }
 }
 
-MSTD_TEST (test_mstd_bits_check_bit)
+MSTD_TEST (test_mstd_bits_check_bit, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -446,7 +446,7 @@ MSTD_TEST (test_mstd_bits_check_bit)
         }
 }
 
-MSTD_TEST (test_mstd_bits_set_same_bit)
+MSTD_TEST (test_mstd_bits_set_same_bit, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -471,7 +471,7 @@ MSTD_TEST (test_mstd_bits_set_same_bit)
         }
 }
 
-MSTD_TEST (test_mstd_bits_set_bit)
+MSTD_TEST (test_mstd_bits_set_bit, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -496,7 +496,7 @@ MSTD_TEST (test_mstd_bits_set_bit)
         }
 }
 
-MSTD_TEST (test_mstd_bits_toggle_bit)
+MSTD_TEST (test_mstd_bits_toggle_bit, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
@@ -521,16 +521,15 @@ MSTD_TEST (test_mstd_bits_toggle_bit)
         }
 }
 
-MSTD_TEST_SUITE (tests, test_mstd_bits_check_bit, test_mstd_bits_set_same_bit,
+MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin,
+                 test_mstd_bits_check_bit, test_mstd_bits_set_same_bit,
                  test_mstd_bits_set_bit, test_mstd_bits_toggle_bit);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE, pretest,
-                             posttest)
-        != 0)
+    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
         {
             return EXIT_FAILURE;
         }
