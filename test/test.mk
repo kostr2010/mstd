@@ -11,7 +11,6 @@ $(OUTDIR)/%_test: $(OUTDIR)/test/%.test.o
 	$(CC) $(CFLAGS) -o $@ $<
 
 run_%_test : $(OUTDIR)/%_test
-	$(info )
 	$<
 
 TEST_TARGETS=$(TEST_FILES:$(CURDIR)/test/%.test.c=run_%_test)

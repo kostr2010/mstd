@@ -194,14 +194,15 @@ MSTD_TEST (test_mstd_view_basic_int, test_init, test_fin)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin, test_mstd_view_basic,
-                 test_mstd_view_basic_int);
+MSTD_TEST_SUITE (mstd_view_test, test_suite_init, test_suite_fin,
+                 test_mstd_view_basic, test_mstd_view_basic_int);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
+    if (mstd_test_suite_run (mstd_view_test, &tenv, MSTD_TEST_PARAMS_NONE)
+        != 0)
         {
             return EXIT_FAILURE;
         }

@@ -653,19 +653,20 @@ MSTD_TEST (test_mstd_islist_misc, test_init, test_fin)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin, test_mstd_islist_new,
-                 test_mstd_islist_node_deref, test_mstd_islist_push_front,
-                 test_mstd_islist_pop_front, test_mstd_islist_push_after,
-                 test_mstd_islist_pop_after, test_mstd_islist_is_empty,
-                 test_mstd_islist_front, test_mstd_islist_next,
-                 test_mstd_islist_misc);
+MSTD_TEST_SUITE (mstd_islist_test, test_suite_init, test_suite_fin,
+                 test_mstd_islist_new, test_mstd_islist_node_deref,
+                 test_mstd_islist_push_front, test_mstd_islist_pop_front,
+                 test_mstd_islist_push_after, test_mstd_islist_pop_after,
+                 test_mstd_islist_is_empty, test_mstd_islist_front,
+                 test_mstd_islist_next, test_mstd_islist_misc);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
     tenv.alloc = stdlib_alloc_new ();
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
+    if (mstd_test_suite_run (mstd_islist_test, &tenv, MSTD_TEST_PARAMS_NONE)
+        != 0)
         {
             return EXIT_FAILURE;
         }

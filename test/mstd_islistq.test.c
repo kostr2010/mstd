@@ -1010,21 +1010,22 @@ MSTD_TEST (test_mstd_islistq_misc, test_init, test_fin)
     }
 }
 
-MSTD_TEST_SUITE (tests, test_suite_init, test_suite_fin,
+MSTD_TEST_SUITE (mstd_islistq_test, test_suite_init, test_suite_fin,
                  test_mstd_islistq_init, test_mstd_islistq_deref,
                  test_mstd_islistq_push_front, test_mstd_islistq_pop_front,
                  test_mstd_islistq_push_back, test_mstd_islistq_push_after,
                  test_mstd_islistq_pop_after, test_mstd_islistq_concat,
                  test_mstd_islistq_is_empty, test_mstd_islistq_front,
                  test_mstd_islistq_back, test_mstd_islistq_next,
-                 test_mstd_islistq_misc, );
+                 test_mstd_islistq_misc);
 
 int
 main (void)
 {
     TestEnv tenv = { 0 };
     tenv.alloc = stdlib_alloc_new ();
-    if (mstd_test_suite_run (tests, &tenv, MSTD_TEST_PARAMS_NONE) != 0)
+    if (mstd_test_suite_run (mstd_islistq_test, &tenv, MSTD_TEST_PARAMS_NONE)
+        != 0)
         {
             return EXIT_FAILURE;
         }
