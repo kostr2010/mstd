@@ -118,7 +118,7 @@ mstd_bits_check_u64 (uint64_t v, size_t n)
 
 #undef MSTD_BITS_CHECK
 
-#define MSTD_BITS_SET(T, v, n, t) (v) ^ ((v) ^ -((T)(t))) & ((T)0x1 << (n));
+#define MSTD_BITS_SET(T, v, n, t) (v) ^ (((v) ^ -((T)(t))) & ((T)0x1 << (n)));
 
 MSTD_API uint8_t
 mstd_bits_set_u8 (uint8_t v, size_t n, _Bool t)
