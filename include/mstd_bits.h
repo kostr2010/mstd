@@ -19,20 +19,11 @@
 #define MSTD_API extern
 #endif // MSTD_MAKE_STATIC
 
-#if (CHAR_BIT != 8)
-#error "This library assumes 8-bit byte"
-#endif // (CHAR_BIT != 8)
-
 // NOTE: MUST be fixed-width integers, since for -std<c23 it is not guaranteed
 // that the integers have two-compliment implementation
 
 // Bit utils for unsigned types of different width;
 // Each API is postfix-ed with the corresponding expected value type;
-// Each API assumes minimum standard-guaranteed width of the value type:
-// - uint8_t: 8
-// - uint16_t: 16
-// - uint32_t: 32
-// - uint64_t: 64
 
 /**
  * @brief Check if `n`-th bit in the `v` was set;
@@ -78,41 +69,33 @@ MSTD_API uint64_t mstd_bits_toggle_u64 (uint64_t v, size_t n);
 
 #define MSTD_INTERNAL static inline
 
-enum
-{
-    MSTD_U8_MIN_WIDTH = 8U,
-    MSTD_U16_MIN_WIDTH = 16U,
-    MSTD_U32_MIN_WIDTH = 32U,
-    MSTD_U64_MIN_WIDTH = 64U,
-};
-
 #define MSTD_BITS_CHECK(v, n) ((v) >> (n)) & 0x1U
 
 MSTD_API _Bool
 mstd_bits_check_u8 (uint8_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U8_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint8_t));
     return MSTD_BITS_CHECK (v, n);
 }
 
 MSTD_API _Bool
 mstd_bits_check_u16 (uint16_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U16_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint16_t));
     return MSTD_BITS_CHECK (v, n);
 }
 
 MSTD_API _Bool
 mstd_bits_check_u32 (uint32_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U32_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint32_t));
     return MSTD_BITS_CHECK (v, n);
 }
 
 MSTD_API _Bool
 mstd_bits_check_u64 (uint64_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U64_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint64_t));
     return MSTD_BITS_CHECK (v, n);
 }
 
@@ -123,28 +106,28 @@ mstd_bits_check_u64 (uint64_t v, size_t n)
 MSTD_API uint8_t
 mstd_bits_set_u8 (uint8_t v, size_t n, _Bool t)
 {
-    MSTD_ASSERT (n < MSTD_U8_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint8_t));
     return MSTD_BITS_SET (uint8_t, v, n, t);
 }
 
 MSTD_API uint16_t
 mstd_bits_set_u16 (uint16_t v, size_t n, _Bool t)
 {
-    MSTD_ASSERT (n < MSTD_U16_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint16_t));
     return MSTD_BITS_SET (uint16_t, v, n, t);
 }
 
 MSTD_API uint32_t
 mstd_bits_set_u32 (uint32_t v, size_t n, _Bool t)
 {
-    MSTD_ASSERT (n < MSTD_U32_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint32_t));
     return MSTD_BITS_SET (uint32_t, v, n, t);
 }
 
 MSTD_API uint64_t
 mstd_bits_set_u64 (uint64_t v, size_t n, _Bool t)
 {
-    MSTD_ASSERT (n < MSTD_U64_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint64_t));
     return MSTD_BITS_SET (uint64_t, v, n, t);
 }
 
@@ -155,28 +138,28 @@ mstd_bits_set_u64 (uint64_t v, size_t n, _Bool t)
 MSTD_API uint8_t
 mstd_bits_toggle_u8 (uint8_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U8_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint8_t));
     return MSTD_BITS_TOGGLE (v, n);
 }
 
 MSTD_API uint16_t
 mstd_bits_toggle_u16 (uint16_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U16_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint16_t));
     return MSTD_BITS_TOGGLE (v, n);
 }
 
 MSTD_API uint32_t
 mstd_bits_toggle_u32 (uint32_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U32_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint32_t));
     return MSTD_BITS_TOGGLE (v, n);
 }
 
 MSTD_API uint64_t
 mstd_bits_toggle_u64 (uint64_t v, size_t n)
 {
-    MSTD_ASSERT (n < MSTD_U64_MIN_WIDTH);
+    MSTD_ASSERT (n < sizeof (uint64_t));
     return MSTD_BITS_TOGGLE (v, n);
 }
 
