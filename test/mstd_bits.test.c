@@ -144,10 +144,13 @@ test_mstd_bits_set_same_bit_u8 (test_case_u8 t)
 {
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u8 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u16 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i, t.e[i]));
+            if (t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u8 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u16 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i));
+                }
         }
 }
 
@@ -156,9 +159,12 @@ test_mstd_bits_set_same_bit_u16 (test_case_u16 t)
 {
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u16 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i, t.e[i]));
+            if (t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u16 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i));
+                }
         }
 }
 
@@ -167,8 +173,11 @@ test_mstd_bits_set_same_bit_u32 (test_case_u32 t)
 {
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i, t.e[i]));
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i, t.e[i]));
+            if (t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i));
+                }
         }
 }
 
@@ -177,17 +186,81 @@ test_mstd_bits_set_same_bit_u64 (test_case_u64 t)
 {
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i, t.e[i]));
+            if (t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_set_u64 (t.v, i));
+                }
         }
 }
 
 static void
-test_mstd_bits_set_bit_u8 (test_case_u8 t)
+test_mstd_bits_clear_same_bit_u8 (test_case_u8 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            if (!t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u8 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u16 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u64 (t.v, i));
+                }
+        }
+}
+
+static void
+test_mstd_bits_clear_same_bit_u16 (test_case_u16 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            if (!t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u16 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u64 (t.v, i));
+                }
+        }
+}
+
+static void
+test_mstd_bits_clear_same_bit_u32 (test_case_u32 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            if (!t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u32 (t.v, i));
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u64 (t.v, i));
+                }
+        }
+}
+
+static void
+test_mstd_bits_clear_same_bit_u64 (test_case_u64 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            if (!t.e[i])
+                {
+                    MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_clear_u64 (t.v, i));
+                }
+        }
+}
+
+static void
+test_mstd_bits_set_mstd_bits_clear_u8 (test_case_u8 t)
 {
     uint8_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = mstd_bits_set_u8 (res, i, !t.e[i]);
+            if (t.e[i])
+                {
+                    res = mstd_bits_clear_u8 (res, i);
+                }
+            else
+                {
+                    res = mstd_bits_set_u8 (res, i);
+                }
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -197,8 +270,15 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint8_t)mstd_bits_set_u16 (res, i, !t.e[i]);
-            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+            if (t.e[i])
+                {
+                    res = (uint8_t)mstd_bits_clear_u16 (res, i);
+                }
+            else
+                {
+                    res = (uint8_t)mstd_bits_set_u16 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
@@ -207,8 +287,15 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint8_t)mstd_bits_set_u32 (res, i, !t.e[i]);
-            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+            if (t.e[i])
+                {
+                    res = (uint8_t)mstd_bits_clear_u32 (res, i);
+                }
+            else
+                {
+                    res = (uint8_t)mstd_bits_set_u32 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
@@ -217,8 +304,15 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint8_t)mstd_bits_set_u64 (res, i, !t.e[i]);
-            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+            if (t.e[i])
+                {
+                    res = (uint8_t)mstd_bits_clear_u64 (res, i);
+                }
+            else
+                {
+                    res = (uint8_t)mstd_bits_set_u64 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u64 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
@@ -227,12 +321,19 @@ test_mstd_bits_set_bit_u8 (test_case_u8 t)
 }
 
 static void
-test_mstd_bits_set_bit_u16 (test_case_u16 t)
+test_mstd_bits_set_mstd_bits_clear_u16 (test_case_u16 t)
 {
     uint16_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = mstd_bits_set_u16 (res, i, !t.e[i]);
+            if (t.e[i])
+                {
+                    res = mstd_bits_clear_u16 (res, i);
+                }
+            else
+                {
+                    res = mstd_bits_set_u16 (res, i);
+                }
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -242,8 +343,15 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint16_t)mstd_bits_set_u32 (res, i, !t.e[i]);
-            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
+            if (t.e[i])
+                {
+                    res = (uint16_t)mstd_bits_clear_u32 (res, i);
+                }
+            else
+                {
+                    res = (uint16_t)mstd_bits_set_u32 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
@@ -252,8 +360,15 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint16_t)mstd_bits_set_u64 (res, i, !t.e[i]);
-            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
+            if (t.e[i])
+                {
+                    res = (uint16_t)mstd_bits_clear_u64 (res, i);
+                }
+            else
+                {
+                    res = (uint16_t)mstd_bits_set_u64 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u64 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
@@ -262,12 +377,19 @@ test_mstd_bits_set_bit_u16 (test_case_u16 t)
 }
 
 static void
-test_mstd_bits_set_bit_u32 (test_case_u32 t)
+test_mstd_bits_set_mstd_bits_clear_u32 (test_case_u32 t)
 {
     uint32_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = mstd_bits_set_u32 (res, i, !t.e[i]);
+            if (t.e[i])
+                {
+                    res = mstd_bits_clear_u32 (res, i);
+                }
+            else
+                {
+                    res = mstd_bits_set_u32 (res, i);
+                }
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -277,7 +399,183 @@ test_mstd_bits_set_bit_u32 (test_case_u32 t)
     res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = (uint32_t)mstd_bits_set_u64 (res, i, !t.e[i]);
+            if (t.e[i])
+                {
+                    res = (uint32_t)mstd_bits_clear_u64 (res, i);
+                }
+            else
+                {
+                    res = (uint32_t)mstd_bits_set_u64 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u64 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+}
+
+static void
+test_mstd_bits_set_mstd_bits_clear_u64 (test_case_u64 t)
+{
+    uint64_t res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            if (t.e[i])
+                {
+                    res = mstd_bits_clear_u64 (res, i);
+                }
+            else
+                {
+                    res = mstd_bits_set_u64 (res, i);
+                }
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u64 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+}
+
+static void
+test_mstd_bits_assign_same_bit_u8 (test_case_u8 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u8 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u16 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u32 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u64 (t.v, i, t.e[i]));
+        }
+}
+
+static void
+test_mstd_bits_assign_same_bit_u16 (test_case_u16 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u16 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u32 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u64 (t.v, i, t.e[i]));
+        }
+}
+
+static void
+test_mstd_bits_assign_same_bit_u32 (test_case_u32 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u32 (t.v, i, t.e[i]));
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u64 (t.v, i, t.e[i]));
+        }
+}
+
+static void
+test_mstd_bits_assign_same_bit_u64 (test_case_u64 t)
+{
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ (t.v, mstd_bits_assign_u64 (t.v, i, t.e[i]));
+        }
+}
+
+static void
+test_mstd_bits_assign_bit_u8 (test_case_u8 t)
+{
+    uint8_t res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = mstd_bits_assign_u8 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint8_t)mstd_bits_assign_u16 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint8_t)mstd_bits_assign_u32 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint8_t)mstd_bits_assign_u64 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u8 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+}
+
+static void
+test_mstd_bits_assign_bit_u16 (test_case_u16 t)
+{
+    uint16_t res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = mstd_bits_assign_u16 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint16_t)mstd_bits_assign_u32 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint16_t)mstd_bits_assign_u64 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u16 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+}
+
+static void
+test_mstd_bits_assign_bit_u32 (test_case_u32 t)
+{
+    uint32_t res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = mstd_bits_assign_u32 (res, i, !t.e[i]);
+            MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
+        }
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            MSTD_TEST_ASSERT_EQ ((t.v >> i) & 0x1ULL, !((res >> i) & 0x1ULL));
+        }
+    res = t.v;
+    for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
+        {
+            res = (uint32_t)mstd_bits_assign_u64 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u32 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -287,12 +585,12 @@ test_mstd_bits_set_bit_u32 (test_case_u32 t)
 }
 
 static void
-test_mstd_bits_set_bit_u64 (test_case_u64 t)
+test_mstd_bits_assign_bit_u64 (test_case_u64 t)
 {
     uint64_t res = t.v;
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
         {
-            res = mstd_bits_set_u64 (res, i, !t.e[i]);
+            res = mstd_bits_assign_u64 (res, i, !t.e[i]);
             MSTD_TEST_ASSERT_EQ (!t.e[i], mstd_bits_check_u64 (res, i));
         }
     for (size_t i = 0; i < sizeof (t.e) / sizeof (_Bool); ++i)
@@ -471,28 +769,103 @@ MSTD_TEST (test_mstd_bits_set_same_bit, test_init, test_fin)
         }
 }
 
-MSTD_TEST (test_mstd_bits_set_bit, test_init, test_fin)
+MSTD_TEST (test_mstd_bits_clear_same_bit, test_init, test_fin)
 {
     MSTD_MACRO_UNUSED_VAR (env);
 
     for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U8); ++i)
         {
-            test_mstd_bits_set_bit_u8 (TEST_CASES_U8[i]);
+            test_mstd_bits_clear_same_bit_u8 (TEST_CASES_U8[i]);
         }
 
     for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U16); ++i)
         {
-            test_mstd_bits_set_bit_u16 (TEST_CASES_U16[i]);
+            test_mstd_bits_clear_same_bit_u16 (TEST_CASES_U16[i]);
         }
 
     for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U32); ++i)
         {
-            test_mstd_bits_set_bit_u32 (TEST_CASES_U32[i]);
+            test_mstd_bits_clear_same_bit_u32 (TEST_CASES_U32[i]);
         }
 
     for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U64); ++i)
         {
-            test_mstd_bits_set_bit_u64 (TEST_CASES_U64[i]);
+            test_mstd_bits_clear_same_bit_u64 (TEST_CASES_U64[i]);
+        }
+}
+
+MSTD_TEST (test_mstd_bits_set_mstd_bits_clear, test_init, test_fin)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U8); ++i)
+        {
+            test_mstd_bits_set_mstd_bits_clear_u8 (TEST_CASES_U8[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U16); ++i)
+        {
+            test_mstd_bits_set_mstd_bits_clear_u16 (TEST_CASES_U16[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U32); ++i)
+        {
+            test_mstd_bits_set_mstd_bits_clear_u32 (TEST_CASES_U32[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U64); ++i)
+        {
+            test_mstd_bits_set_mstd_bits_clear_u64 (TEST_CASES_U64[i]);
+        }
+}
+
+MSTD_TEST (test_mstd_bits_assign_same_bit, test_init, test_fin)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U8); ++i)
+        {
+            test_mstd_bits_assign_same_bit_u8 (TEST_CASES_U8[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U16); ++i)
+        {
+            test_mstd_bits_assign_same_bit_u16 (TEST_CASES_U16[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U32); ++i)
+        {
+            test_mstd_bits_assign_same_bit_u32 (TEST_CASES_U32[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U64); ++i)
+        {
+            test_mstd_bits_assign_same_bit_u64 (TEST_CASES_U64[i]);
+        }
+}
+
+MSTD_TEST (test_mstd_bits_assign_bit, test_init, test_fin)
+{
+    MSTD_MACRO_UNUSED_VAR (env);
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U8); ++i)
+        {
+            test_mstd_bits_assign_bit_u8 (TEST_CASES_U8[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U16); ++i)
+        {
+            test_mstd_bits_assign_bit_u16 (TEST_CASES_U16[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U32); ++i)
+        {
+            test_mstd_bits_assign_bit_u32 (TEST_CASES_U32[i]);
+        }
+
+    for (size_t i = 0; i < MSTD_MACRO_ARR_LEN (TEST_CASES_U64); ++i)
+        {
+            test_mstd_bits_assign_bit_u64 (TEST_CASES_U64[i]);
         }
 }
 
@@ -523,7 +896,10 @@ MSTD_TEST (test_mstd_bits_toggle_bit, test_init, test_fin)
 
 MSTD_TEST_SUITE (mstd_bits_test, test_suite_init, test_suite_fin,
                  test_mstd_bits_check_bit, test_mstd_bits_set_same_bit,
-                 test_mstd_bits_set_bit, test_mstd_bits_toggle_bit);
+                 test_mstd_bits_clear_same_bit,
+                 test_mstd_bits_set_mstd_bits_clear,
+                 test_mstd_bits_assign_same_bit, test_mstd_bits_assign_bit,
+                 test_mstd_bits_toggle_bit);
 
 int
 main (void)
