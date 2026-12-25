@@ -74,15 +74,11 @@ MSTD_API void *mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc);
 /**
  * @brief Get length of the `arr` in elements;
  */
-MSTD_API size_t mstd_arr_len (void *_Nonnull arr);
+MSTD_API size_t mstd_arr_len (const void *_Nonnull arr);
 /**
  * @brief Get capacity of the `arr` in elements;
  */
-MSTD_API size_t mstd_arr_cap (void *_Nonnull arr);
-/**
- * @brief Get header of the `arr`;
- */
-MSTD_API mstd_arr_header *mstd_arr_get_header (void *_Nonnull arr);
+MSTD_API size_t mstd_arr_cap (const void *_Nonnull arr);
 
 /**
  * @brief Get element of the `arr` at index `idx`;
@@ -145,8 +141,22 @@ MSTD_API void mstd_arr_pop (void *_Nonnull arr);
  * @returns Inserted value;
  */
 #define mstd_arr_push(arr, val)                                               \
-    (++(mstd_arr_get_header (arr)->elem_count),                               \
+    (++(((mstd_arr_header *)((void *)((char *)arr                             \
+                                      - sizeof (mstd_arr_header))))           \
+            ->elem_count),                                                    \
      (arr)[mstd_arr_len (arr) - 1] = (val))
+
+/**
+ * @brief Change length of the `arr`;
+ * If `new_len` < current length, the length of array is reduced;
+ * If `new_len` == current length, nothing changes;
+ * If `new_len` > current length, the length of array is increased;
+ * When length is increased:
+ *   - New elements are not initialized;
+ *   - Reallocation may occur if `new_len` > current capacity;
+ * @returns Possibly reallocated array;
+ */
+MSTD_API void *mstd_arr_resize (void *_Nonnull arr, size_t new_len);
 
 #undef MSTD_API
 
@@ -219,6 +229,29 @@ mstd_arr_do_reallocate (mstd_arr_header *h, size_t elem_cap_new)
 
     arr_new->elem_cap = elem_cap_new;
     return (void *)((char *)arr_new + sizeof (mstd_arr_header));
+}
+
+MSTD_INTERNAL mstd_arr_header *
+mstd_arr_get_header (void *_Nonnull arr)
+{
+    MSTD_ASSERT (arr);
+
+    mstd_arr_header *h = (void *)((char *)arr - sizeof (mstd_arr_header));
+    MSTD_ASSERT (mstd_arr_check_header (h) == 0);
+
+    return h;
+}
+
+MSTD_INTERNAL const mstd_arr_header *
+mstd_arr_get_header_const (const void *_Nonnull arr)
+{
+    MSTD_ASSERT (arr);
+
+    const mstd_arr_header *h
+        = (const void *)((const char *)arr - sizeof (mstd_arr_header));
+    MSTD_ASSERT (mstd_arr_check_header (h) == 0);
+
+    return h;
 }
 
 MSTD_API void *
@@ -298,36 +331,25 @@ mstd_arr_copy (void *_Nonnull arr, mstd_alloc alloc)
 }
 
 MSTD_API size_t
-mstd_arr_len (void *_Nonnull arr)
+mstd_arr_len (const void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
 
-    mstd_arr_header *h = mstd_arr_get_header (arr);
+    const mstd_arr_header *h = mstd_arr_get_header_const (arr);
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
 
     return h->elem_count;
 }
 
 MSTD_API size_t
-mstd_arr_cap (void *_Nonnull arr)
+mstd_arr_cap (const void *_Nonnull arr)
 {
     MSTD_ASSERT (arr);
 
-    mstd_arr_header *h = mstd_arr_get_header (arr);
+    const mstd_arr_header *h = mstd_arr_get_header_const (arr);
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
 
     return h->elem_cap;
-}
-
-MSTD_API mstd_arr_header *
-mstd_arr_get_header (void *_Nonnull arr)
-{
-    MSTD_ASSERT (arr);
-
-    mstd_arr_header *h = (void *)((char *)arr - sizeof (mstd_arr_header));
-    MSTD_ASSERT (mstd_arr_check_header (h) == 0);
-
-    return h;
 }
 
 MSTD_API void *
@@ -405,6 +427,43 @@ mstd_arr_pop (void *_Nonnull arr)
     MSTD_ASSERT (mstd_arr_check_header (h) == 0);
 
     --(h->elem_count);
+}
+
+/**
+ * @brief Change length of the `arr`;
+ * If `new_len` < current length, the length of array is reduced;
+ * If `new_len` == current length, nothing changes;
+ * If `new_len` > current length, the length of array is increased;
+ * When length is increased:
+ *   - New elements are not initialized;
+ *   - Reallocation may occur if `new_len` > current capacity;
+ * @returns Possibly reallocated array;
+ */
+MSTD_API void *
+mstd_arr_resize (void *_Nonnull arr, size_t new_len)
+{
+    MSTD_ASSERT (arr);
+    const size_t cur_len = mstd_arr_len (arr);
+    if (cur_len == new_len)
+        {
+            return arr;
+        }
+
+    void *new_arr = arr;
+    const size_t cur_cap = mstd_arr_cap (arr);
+    if (new_len > cur_cap)
+        {
+            MSTD_ASSERT (new_len > cur_len);
+            new_arr = mstd_arr_fit (arr, new_len - cur_len);
+        }
+    MSTD_ASSERT (arr);
+
+    mstd_arr_header *h = (mstd_arr_header *)mstd_arr_get_header (new_arr);
+    MSTD_ASSERT (mstd_arr_check_header (h) == 0);
+
+    h->elem_count = new_len;
+
+    return new_arr;
 }
 
 #undef MSTD_API
